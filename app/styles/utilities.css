@@ -1,0 +1,80 @@
+/* Signature gradients (§2). Use selectively, not on every component. */
+
+@utility bg-gradient-plum {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-midnight),
+    var(--color-purple),
+    var(--color-royal)
+  );
+}
+
+@utility bg-gradient-connected {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-purple),
+    var(--color-orchid),
+    var(--color-apricot),
+    var(--color-peach)
+  );
+}
+
+@utility bg-gradient-warm {
+  background-image: linear-gradient(135deg, var(--color-peach), var(--color-apricot));
+}
+
+/* Homepage hero: dark plum base with a soft royal glow behind the visual. */
+@utility bg-gradient-hero {
+  background-image:
+    radial-gradient(ellipse at 72% 35%, color-mix(in oklab, var(--color-royal) 40%, transparent), transparent 60%),
+    linear-gradient(100deg, var(--color-midnight) 35%, color-mix(in oklab, var(--color-purple) 55%, var(--color-midnight)));
+}
+
+/* Fades an image in from its left edge so it blends into the background. */
+@utility mask-fade-left {
+  mask-image: linear-gradient(to right, transparent, black 18%);
+}
+
+/*
+ * Fades an image in from its top edge, so it rises out of the dark section above.
+ * Fully opaque after --mask-fade-size (default 45% of the element).
+ */
+@utility mask-fade-top {
+  mask-image: linear-gradient(to bottom, transparent, black var(--mask-fade-size, 45%));
+}
+
+/* Fades content out at both horizontal edges (e.g. a scrolling logo strip). */
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+/*
+ * Pull an element from the content column out to the viewport's right edge.
+ * Matches Container's lg gutter (4rem) and its 1280px content width.
+ */
+@utility bleed-right {
+  margin-right: calc(-1 * max(4rem, (100vw - var(--container-page)) / 2));
+}
+
+/*
+ * Grounding for transparent product images on dark surfaces: a soft lit floor
+ * (floor-glow) with a dense shadow where the devices touch it (contact-shadow).
+ * Place both absolutely behind the image.
+ */
+@utility floor-glow {
+  background-image: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--color-peach) 70%, transparent) 0%,
+    color-mix(in oklab, var(--color-orchid) 45%, transparent) 35%,
+    transparent 70%
+  );
+}
+
+@utility contact-shadow {
+  background-image: radial-gradient(
+    ellipse at center,
+    rgb(6 2 10 / 95%) 0%,
+    rgb(6 2 10 / 70%) 30%,
+    transparent 68%
+  );
+}

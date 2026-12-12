@@ -1,0 +1,78 @@
+/*
+ * Global element defaults. Text colours are CSS variables so a surface can
+ * re-theme everything inside it (see .surface-dark).
+ */
+
+@layer base {
+  :root,
+  .surface-light {
+    --heading-color: var(--color-ink);
+    --body-color: var(--color-ink-body);
+    --muted-color: var(--color-ink-muted);
+    --focus-color: var(--color-royal);
+  }
+
+  .surface-dark {
+    --heading-color: var(--color-white);
+    --body-color: var(--color-lavender);
+    --muted-color: var(--color-peach);
+    --focus-color: var(--color-apricot);
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--body-color);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--heading-color);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+  }
+
+  /* Lock page scroll while a modal dialog (e.g. mobile menu) is open. */
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
+  }
+
+  /* Accordions draw their own chevron. */
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  ::selection {
+    background-color: var(--color-peach);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

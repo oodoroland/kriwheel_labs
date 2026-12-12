@@ -1,0 +1,116 @@
+/*
+ * Motion utilities (docs/Kriwheel-Motion-System.md, spec §9).
+ *
+ * - Progressive enhancement: reveals use CSS scroll-driven animations. Browsers
+ *   without support, and users who prefer reduced motion, get static content.
+ * - Scroll reveals are mapped linearly to scroll progress and reverse when
+ *   scrolling back (motion doc §6: normalized progress, reversible).
+ * - Transform/opacity only. Never apply reveals to above-the-fold content or
+ *   use opacity on the hero image (it would delay LCP).
+ * - Stagger a group with style={{ "--reveal-order": index }}.
+ */
+
+@keyframes motion-settle {
+  from {
+    transform: scale(1.04) translateY(8px);
+  }
+}
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes motion-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+/* Content is rendered twice in a row, so -50% lands on an identical frame. */
+@keyframes motion-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer utilities {
+  /*
+   * Crossfade between stacked items (carousels). Put every item in the same grid
+   * cell and set data-active="true" on the current one. The hidden state applies
+   * always; the transition only without reduced motion. Visibility flips after the
+   * fade-out, so hidden items leave the accessibility tree and tab order.
+   */
+  .motion-swap[data-active="false"] {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* One-off arrival for the hero visual: transform only, scene duration. */
+    .motion-settle {
+      animation: motion-settle var(--motion-scene) var(--ease-enter) both;
+    }
+
+    /*
+     * Endless horizontal loop (trust strip). Duplicate the content once and
+     * hide the copy under reduced motion. Hover pauses it (WCAG 2.2.2).
+     */
+    .motion-marquee {
+      animation: motion-marquee var(--marquee-duration, 40s) linear infinite;
+    }
+
+    .motion-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .motion-swap {
+      transition:
+        opacity var(--motion-reveal) var(--ease-standard),
+        translate var(--motion-reveal) var(--ease-standard),
+        visibility 0s linear var(--motion-reveal);
+    }
+
+    .motion-swap[data-active="true"] {
+      transition-delay: var(--motion-fast), var(--motion-fast), 0s;
+    }
+
+    /* Height animation for <details> (Accordion). Unsupported browsers open instantly. */
+    @supports (interpolate-size: allow-keywords) {
+      .motion-disclosure {
+        interpolate-size: allow-keywords;
+      }
+
+      .motion-disclosure::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size var(--motion-standard) var(--ease-standard),
+          content-visibility var(--motion-standard) allow-discrete;
+      }
+
+      .motion-disclosure[open]::details-content {
+        block-size: auto;
+      }
+    }
+
+    @supports (animation-timeline: view()) {
+      .motion-reveal,
+      .motion-reveal-right {
+        /* shorthand first: it resets animation-timeline */
+        animation: motion-rise linear both;
+        animation-timeline: view();
+        animation-range: entry calc(5% + var(--reveal-order, 0) * 10%)
+          entry calc(70% + var(--reveal-order, 0) * 10%);
+      }
+
+      .motion-reveal-right {
+        animation-name: motion-from-right;
+      }
+    }
+  }
+}

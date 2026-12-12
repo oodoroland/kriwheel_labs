@@ -1,0 +1,122 @@
+/*
+ * Kriwheel Labs design tokens — single source of truth.
+ * Spec: docs/KRIWHEEL_DESIGN_SYSTEM.md (§2, §3, §7, §9, §14).
+ *
+ * Tailwind's default colour, type, radius and shadow scales are reset so only
+ * brand tokens generate utilities. Use these classes; never raw hex/px values.
+ */
+
+@theme {
+  /* Colour (§2) */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-midnight: #24152f;
+  --color-purple: #501663;
+  --color-royal: #792d91;
+  --color-apricot: #ffb56b;
+  --color-peach: #ffdbc0;
+  --color-orchid: #b47bb8;
+
+  --color-ink: #17112e;
+  --color-ink-body: #484354;
+  --color-ink-muted: #6c6578;
+
+  --color-canvas: #faf8fc;
+  --color-surface: #ffffff;
+  --color-lavender: #f3edf8;
+  --color-border: #e6dfec;
+
+  --color-success: #16834b;
+  --color-error: #c43232;
+  --color-warning: #a6630a;
+  --color-info: #315db5;
+
+  /*
+   * Type scale (§3). Fluid between 375px and 1280px viewports.
+   * Each clamp keeps a rem term so text still scales with browser zoom.
+   */
+  --text-*: initial;
+  --text-display: clamp(2.75rem, 2.025rem + 3.094vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --text-h1: clamp(2.375rem, 1.805rem + 2.431vw, 3.75rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: clamp(2rem, 1.689rem + 1.326vw, 2.75rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 700;
+
+  --text-h3: clamp(1.5rem, 1.344rem + 0.663vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--font-weight: 700;
+
+  --text-h4: clamp(1.25rem, 1.198rem + 0.221vw, 1.375rem);
+  --text-h4--line-height: 1.3;
+  --text-h4--font-weight: 700;
+
+  --text-body-lg: clamp(1.125rem, 1.073rem + 0.221vw, 1.25rem);
+  --text-body-lg--line-height: 1.65;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.16em;
+  --text-eyebrow--font-weight: 600;
+
+  /* Layout (§4). Breakpoints use Tailwind defaults: md = 768px, lg = 1024px. */
+  --container-page: 1280px;
+  --container-reading: 720px;
+
+  /* Radius (§7) */
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-button: 10px;
+  --radius-card: 16px;
+  --radius-visual: 24px;
+  --radius-hero: 32px;
+  --radius-full: 9999px;
+
+  /* Shadow (§7) */
+  --shadow-*: initial;
+  --shadow-subtle: 0 4px 16px rgb(36 21 47 / 6%);
+  --shadow-floating: 0 16px 48px rgb(36 21 47 / 12%);
+
+  /* Drop shadow (filter) for transparent product images, e.g. device mockups. */
+  --drop-shadow-*: initial;
+  --drop-shadow-device: 0 32px 44px rgb(10 5 16 / 70%);
+
+  /* Easing (§9) */
+  --ease-standard: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fonts come from next/font CSS variables set on <html> in app/layout.tsx. */
+@theme inline {
+  --font-*: initial;
+  --font-display: var(--font-hanken-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --default-font-family: var(--font-body);
+  --default-mono-font-family: var(--font-mono);
+}
+
+/* Motion durations (§9). Use as duration-(--motion-fast) or from JS animation code. */
+:root {
+  --motion-fast: 180ms;
+  --motion-standard: 350ms;
+  --motion-reveal: 600ms;
+  --motion-scene: 1000ms;
+}
