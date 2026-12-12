@@ -37,3 +37,9 @@ export const services: Service[] = [
     href: `${routes.whatWeDo}/app-and-software-development`,
   },
 ];
+
+export function getService(slug: string): Service {
+  const service = services.find((item) => item.slug === slug);
+  if (!service) throw new Error(`Unknown service: ${slug}`);
+  return service;
+}

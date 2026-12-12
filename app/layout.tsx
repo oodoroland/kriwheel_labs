@@ -14,7 +14,7 @@ const publicSans = Public_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Kriwheel Labs",
+  title: { default: "Kriwheel Labs", template: "%s | Kriwheel Labs" },
   description: "Software for growing businesses.",
 };
 

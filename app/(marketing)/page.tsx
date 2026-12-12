@@ -1,4 +1,4 @@
-import { clientExperiences, closingCta, faqIntro, featuredWork, serviceImages, servicesIntro, trustedBy, whyChooseUs } from "@/content/home";
+import { clientExperiences, closingCta, faqIntro, featuredWork, hero, serviceImages, servicesIntro, trustedBy, whyChooseUs } from "@/content/home";
 import { clients } from "@/content/clients";
 import { services } from "@/content/services";
 import { getProject } from "@/content/projects";
@@ -11,16 +11,17 @@ import { Testimonials } from "@/components/sections/testimonials";
 import { Faq } from "@/components/sections/faq";
 import { WhyChooseUs } from "@/components/sections/why-choose-us";
 import { CtaBand } from "@/components/sections/cta-band";
-import { Hero } from "./_sections/home/hero";
+import { PageHero } from "@/components/sections/page-hero";
+import { Eyebrow } from "@/components/ui/text";
 
 /**
- * Homepage. Sections in order; home-only sections live in ./_sections/home,
- * shared ones in @/components/sections.
+ * Homepage. Sections in order, from @/components/sections.
  */
 export default function HomePage() {
+  const { eyebrow, ...heroCopy } = hero;
   return (
     <>
-      <Hero />
+      <PageHero kicker={<Eyebrow tone="accent">{eyebrow}</Eyebrow>} {...heroCopy} />
       <TrustedBy label={trustedBy.label} clients={clients} />
       <ServicesOverview {...servicesIntro} services={services} images={serviceImages} />
       <FeaturedProject
