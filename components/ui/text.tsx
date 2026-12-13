@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 type TextSize = "body-lg" | "body" | "small";
-type TextTone = "default" | "muted";
+type TextTone = "default" | "muted" | "strong";
 
 const sizeClasses: Record<TextSize, string> = {
   "body-lg": "text-body-lg",
@@ -14,6 +14,8 @@ const sizeClasses: Record<TextSize, string> = {
 const toneClasses: Record<TextTone, string> = {
   default: "text-(color:--body-color)",
   muted: "text-(color:--muted-color)",
+  /** Heading colour: short copy that should read as dark as the mockup (e.g. inside soft panels). */
+  strong: "text-(color:--heading-color)",
 };
 
 type TextProps = ComponentProps<"p"> & { size?: TextSize; tone?: TextTone };
@@ -22,12 +24,14 @@ export function Text({ size = "body", tone = "default", className, ...props }: T
   return <p className={cn(sizeClasses[size], toneClasses[tone], className)} {...props} />;
 }
 
-type EyebrowTone = "default" | "accent";
+type EyebrowTone = "default" | "accent" | "oxblood";
 
 // accent (apricot) is for dark surfaces only: it fails contrast on light ones.
+// oxblood is for light surfaces only (bolder, per the service page mockup).
 const eyebrowToneClasses: Record<EyebrowTone, string> = {
   default: "text-(color:--heading-color)",
   accent: "text-apricot",
+  oxblood: "font-bold text-oxblood",
 };
 
 type EyebrowProps = ComponentProps<"p"> & { tone?: EyebrowTone };

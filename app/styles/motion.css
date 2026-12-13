@@ -10,6 +10,7 @@
  * - Stagger a group with style={{ "--reveal-order": index }}.
  */
 
+
 @keyframes motion-settle {
   from {
     transform: scale(1.04) translateY(8px);
@@ -30,6 +31,29 @@
   }
 }
 
+/* Directional stroke (ShowcaseStroke): line draws, arrowhead arrives, then it rests. */
+@keyframes motion-stroke-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes motion-stroke-head {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes motion-stroke-rest {
+  from {
+    opacity: 1;
+  }
+}
+
 /* Content is rendered twice in a row, so -50% lands on an identical frame. */
 @keyframes motion-marquee {
   to {
@@ -38,6 +62,11 @@
 }
 
 @layer utilities {
+  /* Static (and reduced-motion) state: fully drawn, resting at 70%. */
+  .motion-stroke {
+    opacity: 0.7;
+  }
+
   /*
    * Crossfade between stacked items (carousels). Put every item in the same grid
    * cell and set data-active="true" on the current one. The hidden state applies
@@ -66,6 +95,49 @@
 
     .motion-marquee:hover {
       animation-play-state: paused;
+    }
+
+    /*
+     * Directional stroke, once: draw over --stroke-draw, reveal the arrowhead as
+     * the line completes, then settle to 70%. "armed" holds it hidden until
+     * ShowcaseStroke sees the panel in view.
+     */
+    .motion-stroke {
+      --stroke-delay: 150ms;
+      --stroke-draw: 1050ms;
+    }
+
+    .motion-stroke[data-state="armed"] {
+      opacity: 1;
+    }
+
+    .motion-stroke[data-state] .motion-stroke-line {
+      stroke-dasharray: 1 2;
+    }
+
+    .motion-stroke[data-state="armed"] .motion-stroke-line {
+      stroke-dashoffset: 1;
+    }
+
+    .motion-stroke[data-state="armed"] .motion-stroke-head {
+      opacity: 0;
+    }
+
+    .motion-stroke[data-state="playing"] {
+      animation: motion-stroke-rest var(--motion-reveal) var(--ease-standard)
+        calc(var(--stroke-delay) + var(--stroke-draw) + var(--motion-fast)) both;
+    }
+
+    .motion-stroke[data-state="playing"] .motion-stroke-line {
+      animation: motion-stroke-draw var(--stroke-draw) var(--ease-standard) var(--stroke-delay) both;
+    }
+
+    /* Grows from its tip (top-right corner of the head's box). */
+    .motion-stroke[data-state="playing"] .motion-stroke-head {
+      transform-box: fill-box;
+      transform-origin: 100% 0;
+      animation: motion-stroke-head var(--motion-fast) var(--ease-enter)
+        calc(var(--stroke-delay) + var(--stroke-draw) - 100ms) both;
     }
 
     .motion-swap {

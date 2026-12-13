@@ -33,4 +33,55 @@ export const websitesPage = {
       height: 1122,
     },
   },
+  benefits: {
+    label: "What you get",
+    items: [
+      { icon: "cart", label: ["Turn more", "visitors into sales"] },
+      { icon: "layers", label: ["Manage orders", "and products easily"] },
+      { icon: "mobile", label: ["Works perfectly", "on mobile"] },
+      { icon: "growth", label: ["Built to grow", "with your business"] },
+    ] as const,
+  },
+  result: {
+    eyebrow: "The result",
+    heading: ["A website that works for", "your business, not just online."],
+    points: [
+      "Showcase your products or services beautifully.",
+      "Let customers place orders anytime, anywhere.",
+      "Keep track of orders, stock and customers in one place.",
+      "Support payments, delivery or in-store pickup.",
+      "Simple for you to manage, even on your phone.",
+    ],
+    // PLACEHOLDER: crop from the mockup; replace with the original photo under a new filename.
+    image: {
+      src: "/images/store/result-shop-owner.webp",
+      alt: "A shop owner smiling at an order on her phone, with parcels ready to ship",
+      width: 880,
+      height: 496,
+    },
+    // VERIFY: mockup figure. Use a real client result (and name the source) or remove before launch.
+    stat: { label: "Online Orders", value: 42, prefix: "+", suffix: "%", period: "this month" },
+  },
+  showcase: {
+    eyebrow: "Real example",
+    /** Split at the mockup's line breaks (side-by-side layout only). */
+    heading: ["Deski — from social media", "orders to a complete", "online shop."],
+    // VERIFY (motion doc §E): Deski is described there as a working demonstration, not a client commission.
+    text: "A hair business that now lets customers browse collections, watch product videos, choose variants, place orders and pay online — all in one place.",
+    linkLabel: "Explore the Deski project",
+    projectSlug: "deski",
+    /**
+     * Cropped to the store viewport from the supplied recording (deski-production-master.mp4), silent,
+     * 1440px wide. WebM first (smaller), MP4 for Safari. Poster is the recording's first frame.
+     */
+    demo: {
+      sources: [
+        { src: "/videos/deski-demo.webm", type: "video/webm" },
+        { src: "/videos/deski-demo.mp4", type: "video/mp4" },
+      ],
+      poster: "/videos/deski-demo-poster.webp",
+      media: { width: 1440, height: 612 },
+      label: "Screen recording of the Deski online store: browsing collections, viewing a product and adding it to the bag",
+    },
+  },
 };

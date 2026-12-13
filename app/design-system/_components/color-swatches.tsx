@@ -12,6 +12,7 @@ const groups = [
       { label: "apricot", className: "bg-apricot" },
       { label: "peach", className: "bg-peach" },
       { label: "orchid", className: "bg-orchid" },
+      { label: "oxblood", className: "bg-oxblood" },
     ],
   },
   {
