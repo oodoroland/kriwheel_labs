@@ -35,6 +35,11 @@
   mask-image: linear-gradient(to right, transparent, black 18%);
 }
 
+/* Fades an image out towards its right edge, into the surface beside it. */
+@utility mask-fade-right {
+  mask-image: linear-gradient(to left, transparent, black 35%);
+}
+
 /*
  * Fades an image in from its top edge, so it rises out of the dark section above.
  * Fully opaque after --mask-fade-size (default 45% of the element).

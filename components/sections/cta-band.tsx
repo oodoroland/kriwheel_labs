@@ -16,6 +16,8 @@ const backdropStyle = { "--mask-fade-size": "25%" } as CSSProperties;
 /** Solid until the backdrop is opaque, then fades out so the waves show through. */
 const panelTint = "bg-linear-to-b from-30% to-transparent to-65%";
 
+const surroundClasses = { midnight: "bg-midnight", canvas: "bg-canvas" } as const;
+
 type CtaBandProps = {
   /** Lines of the heading, each on its own line from lg. */
   heading: readonly string[];
@@ -24,15 +26,17 @@ type CtaBandProps = {
   note?: string;
   /** Decorative warm backdrop: shows around and through the panel. */
   background?: ImageAsset;
+  /** Background of the section above, which the band rises out of. */
+  surround?: keyof typeof surroundClasses;
 };
 
 /**
  * Closing invitation: a near full-width translucent panel over a warm wave backdrop
- * that rises out of the midnight section above and glows beneath the panel into the footer.
+ * that rises out of the section above and glows beneath the panel into the footer.
  */
-export function CtaBand({ heading, text, action, note, background }: CtaBandProps) {
+export function CtaBand({ heading, text, action, note, background, surround = "midnight" }: CtaBandProps) {
   return (
-    <section className="bg-midnight pt-10 md:pt-14 lg:pt-16">
+    <section className={cn("pt-10 md:pt-14 lg:pt-16", surroundClasses[surround])}>
       <div className="relative px-2 pb-10 md:px-4 md:pb-14 lg:pb-16">
         {/* One image behind everything: shows around the panel and through it. */}
         {background && (

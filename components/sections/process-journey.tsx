@@ -51,7 +51,7 @@ export function ProcessJourney({ eyebrow, heading, headingAccent, intro, steps, 
 
   return (
     <Section className="relative overflow-clip">
-      <span aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-peach/15 via-canvas to-orchid/10" />
+      <span aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-peach/15 via-orchid/10 to-canvas" />
 
       <div className="relative">
         <Eyebrow tone="oxblood">{eyebrow}</Eyebrow>

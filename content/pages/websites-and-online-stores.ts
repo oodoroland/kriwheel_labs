@@ -1,6 +1,7 @@
 import { routes } from "../routes";
 import { getService } from "../services";
-import { hero as homeHero } from "../home";
+import { closingCta as homeClosingCta, hero as homeHero } from "../home";
+import { getClient } from "../clients";
 
 const service = getService("websites-and-online-stores");
 
@@ -136,5 +137,21 @@ export const websitesPage = {
         badge: "Live & ready",
       },
     },
+  },
+  // VERIFY before launch (spec §12): quote is from the mockup; replace with Deski's own words, with permission.
+  clientQuote: {
+    label: "What our client says",
+    quote:
+      "The new website has really changed how we receive orders. Customers can now browse, choose what they want and place orders without waiting for a reply. It’s simple, clean and works perfectly on mobile.",
+    client: "Deski Hairstyle",
+    sector: "Hair & Beauty Business",
+    logo: getClient("Deski").logo,
+    // PLACEHOLDER: crop from the mockup; replace with a photo of the client, with permission, under a new filename.
+    photo: { src: "/images/store/testimonial-client.webp", alt: "", width: 500, height: 284 },
+  },
+  closingCta: {
+    ...homeClosingCta,
+    heading: ["Ready to get your", "business online?"],
+    text: "Let’s build a website or online store that brings in more customers and sales.",
   },
 };
