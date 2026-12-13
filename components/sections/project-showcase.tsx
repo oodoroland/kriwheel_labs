@@ -32,7 +32,8 @@ type ProjectShowcaseProps = {
 /** A real project in a soft panel: story on the left, product demo recording on the right. Stacks below xl. */
 export function ProjectShowcase({ eyebrow, heading, text, linkLabel, project, demo }: ProjectShowcaseProps) {
   return (
-    <section className="bg-canvas pb-10 lg:pb-14">
+    <section className="overflow-x-clip bg-canvas pb-10 lg:pb-14">
+      {/* Clip, not hidden: the demo slides in from the right and would overhang narrow screens; clip keeps its scroll-driven reveal. */}
       <Container>
         {/* Warm pink top-left to mauve bottom-right. Text keeps its mockup width; the demo takes the rest. */}
         <div

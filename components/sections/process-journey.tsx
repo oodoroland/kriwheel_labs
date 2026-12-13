@@ -47,7 +47,10 @@ function StepVisual({ step, visuals }: { step: ProcessStep; visuals: ProcessVisu
 export function ProcessJourney({ eyebrow, heading, headingAccent, intro, steps, visuals }: ProcessJourneyProps) {
   const lines = heading.slice(0, -1);
   const lastLine = heading.at(-1) ?? "";
-  const [beforeAccent, afterAccent = ""] = lastLine.split(headingAccent);
+  const [beforeAccent, rest = ""] = lastLine.split(headingAccent);
+  // Punctuation right after the accent stays inside its box: when the accent wraps on
+  // phones, the box fills the line and a lone "." would otherwise drop to a line of its own.
+  const [, attached = "", afterAccent = ""] = /^(\S*)([\s\S]*)$/.exec(rest) ?? [];
 
   return (
     <Section className="relative overflow-clip">
@@ -64,6 +67,7 @@ export function ProcessJourney({ eyebrow, heading, headingAccent, intro, steps, 
           {beforeAccent}
           <span className="relative inline-block">
             {headingAccent}
+            {attached}
             <svg
               aria-hidden="true"
               viewBox="0 0 300 12"

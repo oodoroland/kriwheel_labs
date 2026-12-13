@@ -19,7 +19,7 @@ const panelTint = "bg-linear-to-b from-30% to-transparent to-65%";
 const surroundClasses = { midnight: "bg-midnight", canvas: "bg-canvas" } as const;
 
 type CtaBandProps = {
-  /** Lines of the heading, each on its own line from lg. */
+  /** Lines of the heading, each on its own line from xl (side-by-side layout). */
   heading: readonly string[];
   text: string;
   action: NavLink;
@@ -57,17 +57,17 @@ export function CtaBand({ heading, text, action, note, background, surround = "m
         <div className={cn("surface-light relative rounded-card from-white shadow-floating", panelTint)}>
           <span aria-hidden="true" className={cn("absolute inset-0 rounded-card from-peach/60", panelTint)} />
           <span aria-hidden="true" className="absolute inset-0 rounded-card bg-white/35" />
-          <Container className="relative flex flex-col gap-6 py-10 md:py-12 lg:flex-row lg:items-center lg:gap-10 lg:py-14">
+          <Container className="relative flex flex-col gap-6 py-10 md:py-12 lg:py-14 xl:flex-row xl:items-center xl:gap-10">
             <Heading level={2}>
               {heading.map((line) => (
-                <span key={line} className="lg:block">
+                <span key={line} className="xl:block">
                   {line}{" "}
                 </span>
               ))}
             </Heading>
-            <VerticalRule tone="strong" className="hidden h-24 lg:block" />
-            <Text className="lg:flex-1">{text}</Text>
-            <div className="flex flex-col items-start gap-3 lg:shrink-0 lg:items-center">
+            <VerticalRule tone="strong" className="hidden h-24 xl:block" />
+            <Text className="xl:min-w-64 xl:flex-1">{text}</Text>
+            <div className="flex flex-col items-start gap-3 xl:shrink-0 xl:items-center">
               <ButtonLink href={action.href} variant="dark" size="lg">
                 {action.label}
                 <ArrowUpRight aria-hidden="true" className="size-5" />

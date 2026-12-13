@@ -1,4 +1,13 @@
-import { Layers, ShoppingCart, Smartphone, TrendingUp, type LucideIcon } from "lucide-react";
+import {
+  ChartNoAxesColumnIncreasing,
+  Layers,
+  ShoppingCart,
+  Smartphone,
+  TrendingUp,
+  Users,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { Container } from "@/components/ui/container";
 
 const benefitIcons = {
@@ -6,6 +15,9 @@ const benefitIcons = {
   layers: Layers,
   mobile: Smartphone,
   growth: TrendingUp,
+  chart: ChartNoAxesColumnIncreasing,
+  customers: Users,
+  speed: Zap,
 } satisfies Record<string, LucideIcon>;
 
 export type Benefit = {
@@ -38,7 +50,7 @@ export function BenefitStrip({ label, benefits }: BenefitStripProps) {
                 className="flex items-center gap-4 xl:justify-center xl:border-border xl:first:justify-start xl:not-first:border-l xl:not-first:px-6"
               >
                 <Icon aria-hidden="true" className="size-9 shrink-0 text-purple" strokeWidth={1.75} />
-                <p className="text-body-lg leading-snug font-semibold text-ink">
+                <p className="text-body-lg leading-snug font-semibold text-ink xl:whitespace-nowrap">
                   {benefit.label.map((line) => (
                     <span key={line} className="sm:block">
                       {line}{" "}
