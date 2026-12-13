@@ -3,6 +3,8 @@ import type { ImageAsset } from "@/content/types";
 import { cn } from "@/lib/cn";
 
 const sizeClasses = {
+  /** Inline with small text (chat bubbles in illustrations). */
+  sm: "size-7 text-eyebrow",
   md: "size-12 text-small",
   lg: "size-14 text-body lg:size-16",
   xl: "size-16 text-body-lg lg:size-20",

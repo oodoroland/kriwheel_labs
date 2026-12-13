@@ -54,6 +54,14 @@
   }
 }
 
+/* Process path rings (ProcessPath): appear as the drawn line reaches them. */
+@keyframes motion-node-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
 /* Content is rendered twice in a row, so -50% lands on an identical frame. */
 @keyframes motion-marquee {
   to {
@@ -182,6 +190,28 @@
 
       .motion-reveal-right {
         animation-name: motion-from-right;
+      }
+
+      /*
+       * Path drawn by scrolling through a container (ProcessPath). The container
+       * (.motion-path-scope) names the timeline; strokes set --draw-from/--draw-to
+       * and rings --draw-at, as cover ranges of that container.
+       */
+      .motion-path-scope {
+        view-timeline: --motion-path block;
+      }
+
+      .motion-path-draw {
+        stroke-dasharray: 1 2;
+        animation: motion-stroke-draw linear both;
+        animation-timeline: --motion-path;
+        animation-range: cover var(--draw-from) cover var(--draw-to);
+      }
+
+      .motion-path-node {
+        animation: motion-node-in linear both;
+        animation-timeline: --motion-path;
+        animation-range: cover var(--draw-at) cover calc(var(--draw-at) + 3%);
       }
     }
   }
