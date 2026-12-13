@@ -91,52 +91,49 @@ export const websitesPage = {
     /** Underlined with a hand-drawn stroke. Must appear in the heading's last line. */
     headingAccent: "website that works",
     intro: "You don’t need a technical brief. We’ll work through the details together.",
+    /** Illustrations are decorative (hidden from assistive tech): the step text carries the meaning. */
     steps: [
       {
-        visual: "discovery",
+        visual: {
+          kind: "discovery",
+          // PLACEHOLDER: home testimonial avatar; replace with a licensed photo or initials.
+          clientAvatar: { src: "/images/home/testimonial-avatar.webp", alt: "", width: 90, height: 90 },
+          clientMessage: "I want to sell my hair products online.",
+          reply: "Great! Let’s talk about your products, customers and your goals.",
+          checklistTitle: "Project discovery",
+          checklist: ["Business goals", "Key features", "Customer needs", "Product information"],
+        },
         title: "First, we listen.",
         text: "We get to know your business, your customers and what you want to achieve.",
       },
       {
-        visual: "design",
+        visual: { kind: "design", brand: "Deski" },
         title: "Your idea takes shape.",
         text: "We turn what we learn into a clear plan and a design that fits your business.",
       },
       {
-        visual: "build",
+        visual: {
+          kind: "build",
+          brand: "Deski",
+          /** Product row from the Deski recording (frame at 13s). */
+          products: { src: "/images/store/process-deski-styles.webp", alt: "", width: 840, height: 335 },
+          // VERIFY: matches how projects are actually tested before launch.
+          checks: ["Functionality test", "Order flow test", "Mobile & device test"],
+        },
         title: "We make it work.",
         text: "We build the website and test the things your customers need to do, from browsing to placing an order.",
       },
       {
-        visual: "launch",
+        visual: {
+          kind: "launch",
+          /** Deski home from the recording, cursor removed. */
+          screenshot: { src: "/images/store/process-deski-home.webp", alt: "", width: 1080, height: 460 },
+          badge: "Live & ready",
+        },
         title: "Ready for your customers.",
         text: "We launch your website, help you get comfortable using it and agree on the support you need next.",
       },
     ] as const,
-    /** Illustration copy (decorative: hidden from assistive tech, the step text carries the meaning). */
-    visuals: {
-      discovery: {
-        // PLACEHOLDER: home testimonial avatar; replace with a licensed photo or initials.
-        clientAvatar: { src: "/images/home/testimonial-avatar.webp", alt: "", width: 90, height: 90 },
-        clientMessage: "I want to sell my hair products online.",
-        reply: "Great! Let’s talk about your products, customers and your goals.",
-        checklistTitle: "Project discovery",
-        checklist: ["Business goals", "Key features", "Customer needs", "Product information"],
-      },
-      design: { brand: "Deski" },
-      build: {
-        brand: "Deski",
-        /** Product row from the Deski recording (frame at 13s). */
-        products: { src: "/images/store/process-deski-styles.webp", alt: "", width: 840, height: 335 },
-        // VERIFY: matches how projects are actually tested before launch.
-        checks: ["Functionality test", "Order flow test", "Mobile & device test"],
-      },
-      launch: {
-        /** Deski home from the recording, cursor removed. */
-        screenshot: { src: "/images/store/process-deski-home.webp", alt: "", width: 1080, height: 460 },
-        badge: "Live & ready",
-      },
-    },
   },
   // VERIFY before launch (spec §12): quote is from the mockup; replace with Deski's own words, with permission.
   clientQuote: {

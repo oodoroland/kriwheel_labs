@@ -1,4 +1,14 @@
-import { CalendarDays, ShoppingBag, Users, Warehouse, type LucideIcon } from "lucide-react";
+import {
+  CalendarDays,
+  CodeXml,
+  Monitor,
+  Puzzle,
+  ShoppingBag,
+  Smartphone,
+  Users,
+  Warehouse,
+  type LucideIcon,
+} from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/ui/heading";
@@ -10,6 +20,10 @@ const useCaseIcons = {
   services: CalendarDays,
   healthcare: Users,
   distribution: Warehouse,
+  mobile: Smartphone,
+  web: Monitor,
+  integrations: Puzzle,
+  support: CodeXml,
 } satisfies Record<string, LucideIcon>;
 
 export type UseCase = {
@@ -27,7 +41,7 @@ type UseCasesProps = {
   linkLabel: string;
 };
 
-/** Kinds of business a service suits: a row of four cards from xl, two from md, stacked on phones. */
+/** Kinds of business or project a service suits: a row of four cards from xl, two from md, stacked on phones. */
 export function UseCases({ eyebrow, heading, useCases, linkLabel }: UseCasesProps) {
   return (
     <Section spacing="compact">

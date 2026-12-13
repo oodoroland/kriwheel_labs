@@ -1,10 +1,12 @@
 import {
   ChartNoAxesColumnIncreasing,
+  CodeXml,
   Layers,
   ShoppingCart,
   Smartphone,
   TrendingUp,
   Users,
+  Wrench,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -18,6 +20,9 @@ const benefitIcons = {
   chart: ChartNoAxesColumnIncreasing,
   customers: Users,
   speed: Zap,
+  code: CodeXml,
+  wrench: Wrench,
+  team: Users,
 } satisfies Record<string, LucideIcon>;
 
 export type Benefit = {

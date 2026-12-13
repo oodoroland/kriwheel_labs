@@ -2,19 +2,9 @@ import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { Eyebrow, Text } from "@/components/ui/text";
 import { ProcessPath } from "./process-path";
-import { BuildVisual, type BuildVisualProps } from "./process-visuals/build-visual";
-import { DesignVisual, type DesignVisualProps } from "./process-visuals/design-visual";
-import { DiscoveryVisual, type DiscoveryVisualProps } from "./process-visuals/discovery-visual";
-import { LaunchVisual, type LaunchVisualProps } from "./process-visuals/launch-visual";
+import { StepVisual, type StepVisualSpec } from "./process-visuals/step-visual";
 
-type ProcessVisuals = {
-  discovery: DiscoveryVisualProps;
-  design: DesignVisualProps;
-  build: BuildVisualProps;
-  launch: LaunchVisualProps;
-};
-
-type ProcessStep = { visual: keyof ProcessVisuals; title: string; text: string };
+type ProcessStep = { title: string; text: string; visual: StepVisualSpec };
 
 type ProcessJourneyProps = {
   eyebrow: string;
@@ -24,27 +14,13 @@ type ProcessJourneyProps = {
   headingAccent: string;
   intro: string;
   steps: readonly ProcessStep[];
-  visuals: ProcessVisuals;
 };
-
-function StepVisual({ step, visuals }: { step: ProcessStep; visuals: ProcessVisuals }) {
-  switch (step.visual) {
-    case "discovery":
-      return <DiscoveryVisual {...visuals.discovery} />;
-    case "design":
-      return <DesignVisual {...visuals.design} />;
-    case "build":
-      return <BuildVisual {...visuals.build} />;
-    case "launch":
-      return <LaunchVisual {...visuals.launch} />;
-  }
-}
 
 /**
  * Numbered steps, each with an illustration. xl: a 2×2 journey joined by a drawn path;
  * md–lg: one step per row, text beside the illustration; phones: stacked.
  */
-export function ProcessJourney({ eyebrow, heading, headingAccent, intro, steps, visuals }: ProcessJourneyProps) {
+export function ProcessJourney({ eyebrow, heading, headingAccent, intro, steps }: ProcessJourneyProps) {
   const lines = heading.slice(0, -1);
   const lastLine = heading.at(-1) ?? "";
   const [beforeAccent, rest = ""] = lastLine.split(headingAccent);
@@ -107,7 +83,7 @@ export function ProcessJourney({ eyebrow, heading, headingAccent, intro, steps, 
                 <Text className="mt-3">{step.text}</Text>
               </div>
               <div aria-hidden="true" className="motion-reveal mx-auto w-full max-w-md">
-                <StepVisual step={step} visuals={visuals} />
+                <StepVisual visual={step.visual} />
               </div>
             </li>
           ))}

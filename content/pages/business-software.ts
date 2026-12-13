@@ -111,40 +111,37 @@ export const businessSoftwarePage = {
     /** Underlined with a hand-drawn stroke. Must appear in the heading's last line. */
     headingAccent: "collaborative approach",
     intro: "We work alongside you and your team, so the software fits the way your business already runs.",
+    /** Illustrations are decorative (hidden from assistive tech): the step text carries the meaning. */
     steps: [
-      { visual: "discovery", title: "Understand your business", text: "We learn your workflow, challenges and goals." },
-      { visual: "design", title: "Plan the solution", text: "We design a practical solution for your operations." },
-      { visual: "build", title: "Build and test", text: "We develop, test and refine it with your team." },
+      { visual: {
+          kind: "discovery",
+          // PLACEHOLDER: home testimonial avatar; replace with a licensed photo or initials.
+          clientAvatar: { src: "/images/home/testimonial-avatar.webp", alt: "", width: 90, height: 90 },
+          clientMessage: "We track orders and stock in spreadsheets.",
+          reply: "Let’s map how your team works today and where time gets lost.",
+          checklistTitle: "Project discovery",
+          checklist: ["Current workflow", "Pain points", "Team roles", "Reports you need"],
+        }, title: "Understand your business", text: "We learn your workflow, challenges and goals." },
+      { visual: { kind: "design", brand: "Deski" }, title: "Plan the solution", text: "We design a practical solution for your operations." },
+      { visual: {
+          kind: "build",
+          brand: "Deski",
+          /** Product row from the Deski store recording (frame at 13s). */
+          products: { src: "/images/store/process-deski-styles.webp", alt: "", width: 840, height: 335 },
+          // VERIFY: matches how projects are actually tested before launch.
+          checks: ["Order flow test", "Stock update test", "Team access test"],
+        }, title: "Build and test", text: "We develop, test and refine it with your team." },
       {
-        visual: "launch",
+        visual: {
+          kind: "launch",
+          /** Deski admin reviews page from the admin recording (1:44), cursor removed. */
+          screenshot: { src: "/images/business/process-deski-reviews.webp", alt: "", width: 1080, height: 460 },
+          badge: "Live & supported",
+        },
         title: "Launch and support",
         text: "We go live, train your team and keep it running smoothly.",
       },
     ] as const,
-    /** Illustration copy (decorative: hidden from assistive tech, the step text carries the meaning). */
-    visuals: {
-      discovery: {
-        // PLACEHOLDER: home testimonial avatar; replace with a licensed photo or initials.
-        clientAvatar: { src: "/images/home/testimonial-avatar.webp", alt: "", width: 90, height: 90 },
-        clientMessage: "We track orders and stock in spreadsheets.",
-        reply: "Let’s map how your team works today and where time gets lost.",
-        checklistTitle: "Project discovery",
-        checklist: ["Current workflow", "Pain points", "Team roles", "Reports you need"],
-      },
-      design: { brand: "Deski" },
-      build: {
-        brand: "Deski",
-        /** Product row from the Deski store recording (frame at 13s). */
-        products: { src: "/images/store/process-deski-styles.webp", alt: "", width: 840, height: 335 },
-        // VERIFY: matches how projects are actually tested before launch.
-        checks: ["Order flow test", "Stock update test", "Team access test"],
-      },
-      launch: {
-        /** Deski admin reviews page from the admin recording (1:44), cursor removed. */
-        screenshot: { src: "/images/business/process-deski-reviews.webp", alt: "", width: 1080, height: 460 },
-        badge: "Live & supported",
-      },
-    },
   },
   closingCta: {
     ...homeClosingCta,

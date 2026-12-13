@@ -15,6 +15,8 @@ type PageHeroProps = {
   headlineLines: readonly string[];
   /** Final line, set in italic apricot. */
   headlineAccent: string;
+  /** Plain words that open the accent's line (e.g. "software" before "back on track."). */
+  headlineLead?: string;
   intro: string;
   primaryAction: NavLink;
   /** Rendered with a play icon (leads to a walkthrough or proof). */
@@ -42,6 +44,7 @@ export function PageHero({
   kicker,
   headlineLines,
   headlineAccent,
+  headlineLead,
   intro,
   primaryAction,
   secondaryAction,
@@ -75,7 +78,11 @@ export function PageHero({
                 {line}
               </span>
             ))}
-            <em className="block text-apricot">{headlineAccent}</em>
+            <span className="block">
+              {headlineLead && `${headlineLead} `}
+              {/* Sharing a line: wrap before the accent, not inside it. */}
+              <em className={cn("text-apricot", headlineLead && "whitespace-nowrap")}>{headlineAccent}</em>
+            </span>
           </Heading>
           <Text size={isService ? "body" : "body-lg"} className={cn("mt-6 leading-normal", isService ? "max-w-md" : "max-w-xl")}>
             {intro}

@@ -33,3 +33,29 @@ export function AccentMarks({ className }: { className?: string }) {
 export function SkeletonLine({ className }: { className?: string }) {
   return <span aria-hidden="true" className={cn("block h-1.5 rounded-full bg-border", className)} />;
 }
+
+/** Widths and colours of the fake code lines in CodeEditor, per row. */
+const codeLines = [
+  ["w-1/4 bg-orchid", "w-1/3 bg-peach/70"],
+  ["w-1/6 bg-apricot", "w-2/5 bg-orchid/70"],
+  ["w-1/3 bg-peach/70", "w-1/5 bg-apricot/80"],
+  ["w-1/5 bg-orchid/70", "w-1/3 bg-orchid"],
+  ["w-2/5 bg-apricot/80"],
+  ["w-1/4 bg-peach/70", "w-1/4 bg-orchid/70"],
+] as const;
+
+/** Dark editor panel with abstract code lines. Size and position come from className. */
+export function CodeEditor({ className }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={cn("flex flex-col gap-2.5 rounded-card bg-midnight p-4 shadow-floating", className)}>
+      {codeLines.map((line, row) => (
+        <span key={row} className="flex items-center gap-2">
+          <span className="size-1 shrink-0 rounded-full bg-white/25" />
+          {line.map((width) => (
+            <span key={width} className={`h-1.5 rounded-full ${width}`} />
+          ))}
+        </span>
+      ))}
+    </div>
+  );
+}
