@@ -105,7 +105,14 @@ export function PageHero({
               : "xl:w-auto xl:max-w-none xl:justify-self-auto xl:bleed-right",
           )}
         >
-          {isService && <span aria-hidden="true" className="hero-orbit absolute -inset-x-16 -inset-y-10" />}
+          {/* Home: the visual bleeds to the viewport edge, so keep the ring's lit right side on screen. */}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "hero-orbit absolute",
+              isService ? "-inset-x-16 -inset-y-10" : "-top-2 right-2 -bottom-10 -left-16 xl:-top-12",
+            )}
+          />
           {/* Lit floor + contact shadow: ground the devices instead of leaving them floating. */}
           <span aria-hidden="true" className="floor-glow absolute -inset-x-[12%] -bottom-14 h-36" />
           <span aria-hidden="true" className="contact-shadow absolute right-[1%] -bottom-6 left-[6%] h-14" />
