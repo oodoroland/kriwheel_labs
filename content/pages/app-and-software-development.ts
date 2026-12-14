@@ -26,8 +26,13 @@ export const appDevelopmentPage = {
     // VERIFY: should point at the process section or a walkthrough once decided.
     secondaryAction: { label: "See how we work", href: routes.work },
     background: homeHero.background,
-    // PLACEHOLDER: the homepage devices until the mockup's code-laptop and Deski phone picture is supplied.
-    visual: homeHero.visual,
+    /** Transparent: BigMax admin dashboard over a code editor, with the process steps. */
+    visual: {
+      src: "/images/app/hero-bigmax-dashboard-code.webp",
+      alt: "BigMax store dashboard in front of a code editor, beside the steps Plan & Design, Build & Test and Launch & Support",
+      width: 1448,
+      height: 1086,
+    },
   },
   benefits: {
     label: "How we can help",

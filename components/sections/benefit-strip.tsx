@@ -1,7 +1,9 @@
 import {
+  CalendarDays,
   ChartNoAxesColumnIncreasing,
   CodeXml,
   Layers,
+  Shield,
   ShoppingCart,
   Smartphone,
   TrendingUp,
@@ -23,12 +25,16 @@ const benefitIcons = {
   code: CodeXml,
   wrench: Wrench,
   team: Users,
+  calendar: CalendarDays,
+  shield: Shield,
 } satisfies Record<string, LucideIcon>;
 
 export type Benefit = {
   icon: keyof typeof benefitIcons;
   /** Label split at the mockup's line break; flows as one line on small screens. */
   label: readonly string[];
+  /** Smaller supporting line under a short bold label (e.g. "3+ Years" / "building for businesses"). */
+  detail?: string;
 };
 
 type BenefitStripProps = {
@@ -38,7 +44,8 @@ type BenefitStripProps = {
 };
 
 /**
- * Short benefit points under a page hero: icon + two-line label. One row
+ * Short benefit points under a page hero: icon + two-line label, or a bold
+ * label with a smaller detail line. One row
  * divided by vertical rules from xl (four columns are too narrow below it),
  * two columns from sm, stacked on phones.
  */
@@ -61,6 +68,9 @@ export function BenefitStrip({ label, benefits }: BenefitStripProps) {
                       {line}{" "}
                     </span>
                   ))}
+                  {benefit.detail && (
+                    <span className="block text-small font-normal text-ink-body">{benefit.detail}</span>
+                  )}
                 </p>
               </li>
             );

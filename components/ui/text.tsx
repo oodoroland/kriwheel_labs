@@ -24,14 +24,15 @@ export function Text({ size = "body", tone = "default", className, ...props }: T
   return <p className={cn(sizeClasses[size], toneClasses[tone], className)} {...props} />;
 }
 
-type EyebrowTone = "default" | "accent" | "oxblood";
+type EyebrowTone = "default" | "accent" | "oxblood" | "purple";
 
 // accent (apricot) is for dark surfaces only: it fails contrast on light ones.
-// oxblood is for light surfaces only (bolder, per the service page mockup).
+// oxblood and purple are for light surfaces only (bolder, per the service and case study mockups).
 const eyebrowToneClasses: Record<EyebrowTone, string> = {
   default: "text-(color:--heading-color)",
   accent: "text-apricot",
   oxblood: "font-bold text-oxblood",
+  purple: "font-bold text-purple",
 };
 
 type EyebrowProps = ComponentProps<"p"> & { tone?: EyebrowTone };

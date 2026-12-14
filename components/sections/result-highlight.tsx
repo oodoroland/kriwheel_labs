@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { Check } from "lucide-react";
 import type { ImageAsset } from "@/content/types";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
+import { ListMark } from "@/components/ui/list-mark";
 import { Eyebrow } from "@/components/ui/text";
 import { StatCard, type Stat } from "./stat-card";
 
@@ -52,9 +52,7 @@ export function ResultHighlight({ eyebrow, heading, points, image, stat }: Resul
           <ul className="mt-6 flex flex-col gap-4">
             {points.map((point) => (
               <li key={point} className="flex items-start gap-3 text-body-lg text-ink-body">
-                <span aria-hidden="true" className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-purple">
-                  <Check className="size-3.5 text-white" strokeWidth={3} />
-                </span>
+                <ListMark kind="check" className="mt-0.5" />
                 {point}
               </li>
             ))}

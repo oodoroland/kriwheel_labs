@@ -1,6 +1,7 @@
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { Eyebrow, Text } from "@/components/ui/text";
+import { ListMark } from "@/components/ui/list-mark";
 
 const sample = "Win more customers. Waste less time.";
 
@@ -27,6 +28,20 @@ export function TypeScale() {
           <Text size="small" tone="muted" className="mt-4">
             Small, muted. Secondary information and captions.
           </Text>
+          <div className="mt-6 flex flex-wrap gap-6">
+            <Eyebrow tone="oxblood">Eyebrow oxblood</Eyebrow>
+            <Eyebrow tone="purple">Eyebrow purple</Eyebrow>
+          </div>
+          <ul className="mt-4 flex flex-col gap-3 text-body text-ink-body">
+            <li className="flex items-start gap-3">
+              <ListMark kind="check" />
+              List mark: check, for benefits and solutions.
+            </li>
+            <li className="flex items-start gap-3">
+              <ListMark kind="cross" />
+              List mark: cross, for problems.
+            </li>
+          </ul>
         </div>
       </div>
     </Section>
