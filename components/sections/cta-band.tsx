@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { NavLink } from "@/content/site";
 import type { ImageAsset } from "@/content/types";
+import { LogoMark } from "@/components/layout/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
@@ -21,8 +22,11 @@ const surroundClasses = { midnight: "bg-midnight", canvas: "bg-canvas" } as cons
 type CtaBandProps = {
   /** Lines of the heading, each on its own line from xl (side-by-side layout). */
   heading: readonly string[];
-  text: string;
+  /** Supporting line beside the heading. Without it the band is heading and button only (Contact). */
+  text?: string;
   action: NavLink;
+  /** The logo's two slanted strokes before the heading (Contact). */
+  mark?: boolean;
   note?: string;
   /** Decorative. Light tone: warm backdrop around and through the panel. Plum tone: the panel's own background. */
   background?: ImageAsset;
@@ -100,21 +104,33 @@ export function CtaBand({ background, surround = "midnight", tone = "light", ...
   );
 }
 
-type BandContentProps = Pick<CtaBandProps, "heading" | "text" | "action" | "note"> & { isPlum: boolean };
+type BandContentProps = Pick<CtaBandProps, "heading" | "text" | "action" | "note" | "mark"> & { isPlum: boolean };
 
-/** Heading, divider, text and action: stacked, one row from xl. */
-function BandContent({ heading, text, action, note, isPlum }: BandContentProps) {
+/** Heading, divider, text and action: stacked, one row from xl. Without text, heading and action sit at either end from lg. */
+function BandContent({ heading, text, action, note, mark, isPlum }: BandContentProps) {
   return (
-    <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:gap-10">
-      <Heading level={2}>
-        {heading.map((line) => (
-          <span key={line} className="xl:block">
-            {line}{" "}
+    <div className={cn("flex flex-col gap-6 xl:flex-row xl:items-center xl:gap-10", !text && "lg:flex-row lg:items-center")}>
+      <div className={cn("flex items-start gap-3 md:gap-4", !text && "lg:flex-1")}>
+        {/* In a heading-sized span so the mark scales with the heading. */}
+        {mark && (
+          <span className="shrink-0 text-h2 leading-none">
+            <LogoMark />
           </span>
-        ))}
-      </Heading>
-      <VerticalRule tone={isPlum ? "inverse" : "strong"} className="hidden h-24 xl:block" />
-      <Text className="xl:min-w-64 xl:flex-1">{text}</Text>
+        )}
+        <Heading level={2}>
+          {heading.map((line) => (
+            <span key={line} className="xl:block">
+              {line}{" "}
+            </span>
+          ))}
+        </Heading>
+      </div>
+      {text && (
+        <>
+          <VerticalRule tone={isPlum ? "inverse" : "strong"} className="hidden h-24 xl:block" />
+          <Text className="xl:min-w-64 xl:flex-1">{text}</Text>
+        </>
+      )}
       <div className="flex flex-col items-start gap-3 xl:shrink-0 xl:items-center">
         <ButtonLink href={action.href} variant={isPlum ? "commercial" : "dark"} size="lg">
           {action.label}

@@ -13,16 +13,23 @@ type PageHeroProps = {
   /** Shown above the headline: an Eyebrow on the homepage, a Breadcrumb on inner pages. */
   kicker: ReactNode;
   headlineLines: readonly string[];
-  /** Set in italic apricot: the final line, unless headlineAfter follows it. */
-  headlineAccent: string;
+  /**
+   * Set in italic apricot: the final line, unless headlineAfter follows it. Several
+   * lines (e.g. "idea or", "project."): the first shares headlineLead's line, the rest
+   * follow on their own; don't combine with headlineAfter.
+   */
+  headlineAccent: string | readonly string[];
   /** Plain words that open the accent's line (e.g. "software" before "back on track."). */
   headlineLead?: string;
   /** Words after the accent: the first continues the accent's line, the rest are lines of their own. */
   headlineAfter?: readonly string[];
   intro: string;
-  primaryAction: NavLink;
+  /** Omit both actions to show `details` instead (e.g. Contact, whose form follows the hero). */
+  primaryAction?: NavLink;
   /** Rendered with a play icon (leads to a walkthrough or proof). */
-  secondaryAction: NavLink;
+  secondaryAction?: NavLink;
+  /** Shown under the intro in place of the buttons. */
+  details?: ReactNode;
   /** Decorative backdrop; dark on the left so the copy stays readable. */
   background: ImageAsset;
   /** Transparent PNG of devices, grounded with a floor glow. Omit for a copy-only hero (e.g. Work). */
@@ -56,12 +63,14 @@ export function PageHero({
   intro,
   primaryAction,
   secondaryAction,
+  details,
   background,
   visual,
   photo,
   variant = "home",
 }: PageHeroProps) {
   const isService = variant === "service";
+  const [accentFirst, ...accentRest] = typeof headlineAccent === "string" ? [headlineAccent] : headlineAccent;
   return (
     <section className="surface-dark relative -mt-16 overflow-hidden bg-gradient-hero pt-16 lg:-mt-20 lg:pt-20">
       <Image
@@ -109,9 +118,14 @@ export function PageHero({
             <span className="block">
               {headlineLead && `${headlineLead} `}
               {/* Sharing a line: wrap before the accent, not inside it. */}
-              <em className={cn("text-apricot", headlineLead && "whitespace-nowrap")}>{headlineAccent}</em>
+              <em className={cn("text-apricot", headlineLead && "whitespace-nowrap")}>{accentFirst}</em>
               {headlineAfter[0] && ` ${headlineAfter[0]}`}
             </span>
+            {accentRest.map((line) => (
+              <em key={line} className="block text-apricot">
+                {line}
+              </em>
+            ))}
             {headlineAfter.slice(1).map((line) => (
               <span key={line} className="block">
                 {line}
@@ -121,16 +135,23 @@ export function PageHero({
           <Text size={isService ? "body" : "body-lg"} className={cn("mt-6 leading-normal", isService ? "max-w-md" : "max-w-xl")}>
             {intro}
           </Text>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <ButtonLink href={primaryAction.href} size="lg">
-              {primaryAction.label}
-              <ArrowUpRight aria-hidden="true" className="size-5" />
-            </ButtonLink>
-            <ButtonLink href={secondaryAction.href} variant="secondaryOnDark" size="lg">
-              <CirclePlay aria-hidden="true" className="size-5" />
-              {secondaryAction.label}
-            </ButtonLink>
-          </div>
+          {(primaryAction || secondaryAction) && (
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+              {primaryAction && (
+                <ButtonLink href={primaryAction.href} size="lg">
+                  {primaryAction.label}
+                  <ArrowUpRight aria-hidden="true" className="size-5" />
+                </ButtonLink>
+              )}
+              {secondaryAction && (
+                <ButtonLink href={secondaryAction.href} variant="secondaryOnDark" size="lg">
+                  <CirclePlay aria-hidden="true" className="size-5" />
+                  {secondaryAction.label}
+                </ButtonLink>
+              )}
+            </div>
+          )}
+          {details && <div className="mt-8">{details}</div>}
         </div>
 
         {/*

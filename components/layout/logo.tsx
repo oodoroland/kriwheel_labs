@@ -22,7 +22,8 @@ export function Logo() {
   );
 }
 
-function LogoMark() {
+/** The two slanted strokes on their own, sized to the surrounding font size (decorative). */
+export function LogoMark() {
   const gradientId = useId();
   return (
     <svg aria-hidden="true" viewBox="0 0 40 24" className="h-[0.8em] w-auto">

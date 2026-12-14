@@ -9,6 +9,7 @@ import { SurfaceShowcase } from "./_components/surface-showcase";
 import { AvatarShowcase } from "./_components/avatar-showcase";
 import { AccordionShowcase } from "./_components/accordion-showcase";
 import { MediaShowcase } from "./_components/media-showcase";
+import { FormFieldShowcase } from "./_components/form-field-showcase";
 
 export const metadata: Metadata = {
   title: "Design system · Kriwheel Labs",
@@ -36,6 +37,7 @@ export default function DesignSystemPage() {
       <AvatarShowcase />
       <AccordionShowcase />
       <MediaShowcase />
+      <FormFieldShowcase />
     </main>
   );
 }
