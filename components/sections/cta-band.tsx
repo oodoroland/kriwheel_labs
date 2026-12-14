@@ -1,9 +1,8 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { NavLink } from "@/content/site";
 import type { ImageAsset } from "@/content/types";
-import { LogoMark } from "@/components/layout/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
@@ -25,7 +24,7 @@ type CtaBandProps = {
   /** Supporting line beside the heading. Without it the band is heading and button only (Contact). */
   text?: string;
   action: NavLink;
-  /** The logo's two slanted strokes before the heading (Contact). */
+  /** Two slanted apricot strokes before the heading (Contact mockup). */
   mark?: boolean;
   note?: string;
   /** Decorative. Light tone: warm backdrop around and through the panel. Plum tone: the panel's own background. */
@@ -114,7 +113,7 @@ function BandContent({ heading, text, action, note, mark, isPlum }: BandContentP
         {/* In a heading-sized span so the mark scales with the heading. */}
         {mark && (
           <span className="shrink-0 text-h2 leading-none">
-            <LogoMark />
+            <SlashMark />
           </span>
         )}
         <Heading level={2}>
@@ -139,5 +138,22 @@ function BandContent({ heading, text, action, note, mark, isPlum }: BandContentP
         {note && <Text size="small">{note}</Text>}
       </div>
     </div>
+  );
+}
+
+/** Decorative "//" from the Contact mockup, sized to the surrounding font size. */
+function SlashMark() {
+  const gradientId = useId();
+  return (
+    <svg aria-hidden="true" viewBox="0 0 40 24" className="h-[0.8em] w-auto">
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="var(--color-peach)" />
+          <stop offset="100%" stopColor="var(--color-apricot)" />
+        </linearGradient>
+      </defs>
+      <polygon points="12,0 22,0 10,24 0,24" fill={`url(#${gradientId})`} />
+      <polygon points="29,0 39,0 27,24 17,24" fill={`url(#${gradientId})`} />
+    </svg>
   );
 }

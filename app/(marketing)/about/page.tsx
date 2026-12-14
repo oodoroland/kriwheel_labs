@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { routes } from "@/content/routes";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 import { aboutPage } from "@/content/pages/about";
 import { PageHero } from "@/components/sections/page-hero";
 import { BenefitStrip } from "@/components/sections/benefit-strip";
@@ -8,7 +9,7 @@ import { ValuesPanel } from "../_sections/about/values-panel";
 import { TeamSection } from "../_sections/about/team-section";
 import { Eyebrow } from "@/components/ui/text";
 
-export const metadata: Metadata = aboutPage.metadata;
+export const metadata = pageMetadata(aboutPage.metadata, routes.about);
 
 /** About: who we are, why we do it, what we stand for and the team. */
 export default function AboutPage() {

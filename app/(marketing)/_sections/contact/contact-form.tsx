@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { ArrowUpRight, ChevronDown, CircleCheck } from "lucide-react";
 import { contactLimits, formValues, type ContactFormState } from "@/lib/contact/contact-message";
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { FormField, fieldControlClasses, fieldErrorId } from "@/components/ui/form-field";
 import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
+import { routes } from "@/content/routes";
 import { cn } from "@/lib/cn";
 
 type ContactFormCopy = {
@@ -16,6 +18,8 @@ type ContactFormCopy = {
   placeholders: Record<"name" | "email" | "topic" | "message", string>;
   topics: readonly string[];
   submit: string;
+  /** Under the button, before the privacy policy link. */
+  privacyNote: string;
   sent: { heading: string; text: string };
   failed: string;
 };
@@ -125,6 +129,12 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
         {copy.submit}
         <ArrowUpRight aria-hidden="true" className="size-5" />
       </Button>
+      <p className="-mt-2 text-small text-ink-muted">
+        {copy.privacyNote}{" "}
+        <Link href={routes.privacy} className="font-semibold text-purple underline underline-offset-4 hover:no-underline">
+          Privacy policy
+        </Link>
+      </p>
     </form>
   );
 }

@@ -8,27 +8,30 @@ import { ButtonLink } from "@/components/ui/button";
 import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
 
-type ContactOptionsProps = { heading: string; text: string; action: NavLink };
+/** action: the booking button; left out while there's no booking page (it would point back at this form). */
+type ContactOptionsProps = { heading: string; text: string; action?: NavLink };
 
 const linkClasses = "text-body text-ink-body underline-offset-4 hover:text-purple hover:underline";
 
 /** Other ways to reach us beside the form: book a call, email, WhatsApp, offices and social profiles. */
 export function ContactOptions({ heading, text, action }: ContactOptionsProps) {
-  const { email, whatsapp, locations, workingModes } = contactDetails;
+  const { email, emailSubject, whatsapp, locations, workingModes } = contactDetails;
   return (
     <div>
       <Heading level={2} size="h3">
         {heading}
       </Heading>
       <Text className="mt-3">{text}</Text>
-      <ButtonLink href={action.href} variant="secondary" size="lg" className="mt-6">
-        <CalendarDays aria-hidden="true" className="size-5" />
-        {action.label}
-      </ButtonLink>
+      {action && (
+        <ButtonLink href={action.href} variant="secondary" size="lg" className="mt-6">
+          <CalendarDays aria-hidden="true" className="size-5" />
+          {action.label}
+        </ButtonLink>
+      )}
 
       <ul className="mt-8 flex flex-col gap-6 border-t border-border pt-8">
         <ContactItem icon={Mail} title="Email us">
-          <a href={`mailto:${email}`} className={linkClasses}>
+          <a href={`mailto:${email}?subject=${encodeURIComponent(emailSubject)}`} className={linkClasses}>
             {email}
           </a>
         </ContactItem>

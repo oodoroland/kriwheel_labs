@@ -8,13 +8,13 @@ const service = getService("business-software");
 export const businessSoftwarePage = {
   service,
   metadata: {
-    title: "Business Software",
+    title: "Custom Business Software Development",
     description:
-      "Custom business software that brings your operations, customers, orders, payments and team together in one place.",
+      "Custom software that brings your orders, customers, stock, payments and team into one place, so you spend less time on admin. Get a proposal.",
   },
   hero: {
     breadcrumb: {
-      trail: [{ label: "What we do", href: routes.whatWeDo }],
+      trail: [{ label: "What we do", href: routes.servicesOverview }],
       current: "Business Software",
     },
     headlineLines: ["Stop doing everything", "manually. Run your", "business with"],

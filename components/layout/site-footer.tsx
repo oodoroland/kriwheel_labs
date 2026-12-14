@@ -56,15 +56,17 @@ export function SiteFooter() {
           <p className="text-small text-(color:--body-color)">
             © <CopyrightYear /> {site.name}. All rights reserved.
           </p>
-          <ul className="flex flex-wrap gap-x-8 gap-y-3">
-            {footer.legal.map((link) => (
-              <li key={link.label}>
-                <Link href={link.href} className={linkClasses}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {footer.legal.length > 0 && (
+            <ul className="flex flex-wrap gap-x-8 gap-y-3">
+              {footer.legal.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className={linkClasses}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </Container>
     </footer>

@@ -6,9 +6,9 @@ import { services } from "../services";
 /** Copy for /contact, in section order. Text is from the mockup. */
 export const contactPage = {
   metadata: {
-    title: "Contact",
+    title: "Contact Us",
     description:
-      "Tell us what you’re working on, the challenge you’re trying to solve, or the idea you want to explore. We’ll get back to you quickly.",
+      "Tell us about your project, challenge or idea. Send a message, book a call or reach us on WhatsApp, and we’ll suggest a practical way forward.",
   },
   hero: {
     eyebrow: "Contact",
@@ -48,6 +48,7 @@ export const contactPage = {
     /** The options are also the values the server accepts. "Not sure" per spec §6. */
     topics: [...services.map((service) => service.name), "Something else", "I’m not sure yet"],
     submit: "Send Message",
+    privacyNote: "We’ll only use your details to reply to you.",
     sent: {
       heading: "Thanks, your message is on its way.",
       text: "We’ll read it and reply by email.",
@@ -56,8 +57,12 @@ export const contactPage = {
   },
   options: {
     heading: "Prefer a conversation?",
-    text: "Sometimes it’s easier to talk it through. You can book a short call at a time that works for you.",
-    action: { label: "Book a Call", href: routes.bookCall },
+    /**
+     * TEMPORARY wording while there's no booking page. When /book-a-call is built, restore:
+     * text "Sometimes it’s easier to talk it through. You can book a short call at a time that works for you."
+     * and action { label: "Book a Call", href: routes.bookCall }.
+     */
+    text: "Sometimes it’s easier to talk it through. Email us or message us on WhatsApp and we’ll set up a short call at a time that works for you.",
   },
   nextSteps: {
     heading: ["What happens", "next?"],

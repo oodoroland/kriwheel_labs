@@ -1,4 +1,7 @@
-import type { Metadata } from "next";
+import { getService } from "@/content/services";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+import { serviceStructuredData } from "@/lib/seo/structured-data";
+import { JsonLd } from "@/components/seo/json-ld";
 import { businessSoftwarePage } from "@/content/pages/business-software";
 import { PageHero } from "@/components/sections/page-hero";
 import { BenefitStrip } from "@/components/sections/benefit-strip";
@@ -10,7 +13,9 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { getProject } from "@/content/projects";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 
-export const metadata: Metadata = businessSoftwarePage.metadata;
+const service = getService("business-software");
+
+export const metadata = pageMetadata(businessSoftwarePage.metadata, service.href);
 
 /** Service page: Business Software. */
 export default function BusinessSoftwarePage() {
@@ -20,6 +25,7 @@ export default function BusinessSoftwarePage() {
   const { projectSlug, ...showcaseCopy } = showcase;
   return (
     <>
+      <JsonLd data={serviceStructuredData({ name: service.name, description: businessSoftwarePage.metadata.description, path: service.href })} />
       <PageHero variant="service" kicker={<Breadcrumb {...breadcrumb} />} {...hero} />
       <BenefitStrip label={benefits.label} benefits={benefits.items} />
       <ResultHighlight {...result} />

@@ -28,9 +28,12 @@ export const footer = {
     { network: "github", label: "GitHub", href: "#" },
     { network: "instagram", label: "Instagram", href: "#" },
   ],
+  /**
+   * No "Cookie preferences": the site sets no cookies (see the privacy policy); add it if
+   * non-essential cookies arrive.
+   */
   legal: [
     { label: "Privacy policy", href: routes.privacy },
-    { label: "Terms of use", href: routes.terms },
-    { label: "Cookie preferences", href: routes.cookies },
-  ] satisfies NavLink[],
+    { label: "Terms & conditions", href: routes.terms },
+  ] as NavLink[],
 } as const;

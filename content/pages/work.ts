@@ -5,9 +5,9 @@ import { getProject } from "../projects";
 /** Copy for /work, in section order. Text is from the mockup. */
 export const workPage = {
   metadata: {
-    title: "Our Work",
+    title: "Our Work: Case Studies",
     description:
-      "A look at some of the products we’ve built and how they’re helping businesses work better, serve customers and grow.",
+      "Case studies of the websites, online stores and business software we’ve built, and how they help businesses sell more and work better.",
   },
   hero: {
     eyebrow: "Work",

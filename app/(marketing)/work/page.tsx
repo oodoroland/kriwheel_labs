@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { routes } from "@/content/routes";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 import { workPage } from "@/content/pages/work";
 import { getProject, projectCategories } from "@/content/projects";
 import { getCaseStudy } from "@/content/case-studies";
@@ -9,7 +10,7 @@ import { Eyebrow } from "@/components/ui/text";
 import { ProjectFilter } from "../_sections/work/project-filter";
 import { ProjectCard } from "../_sections/work/project-card";
 
-export const metadata: Metadata = workPage.metadata;
+export const metadata = pageMetadata(workPage.metadata, routes.work);
 
 /** Work: the projects we've built. */
 export default function WorkPage() {

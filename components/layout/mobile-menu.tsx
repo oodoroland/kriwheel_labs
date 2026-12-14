@@ -60,7 +60,7 @@ export function MobileMenu() {
               </li>
             ))}
             <li>
-              <Link href={routes.whatWeDo} onClick={close} className={itemClasses}>
+              <Link href={routes.servicesOverview} onClick={close} className={itemClasses}>
                 Explore all solutions
               </Link>
             </li>

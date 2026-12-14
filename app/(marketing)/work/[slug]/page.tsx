@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { caseStudies, caseStudyClosingCta, getCaseStudy } from "@/content/case-studies";
 import { getProject } from "@/content/projects";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 import { CtaBand } from "@/components/sections/cta-band";
 import { CaseStudyHero } from "@/components/sections/case-study/case-study-hero";
 import { FactsStrip } from "@/components/sections/case-study/facts-strip";
@@ -23,7 +24,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const study = getCaseStudy((await params).slug);
-  return study ? study.metadata : {};
+  return study ? pageMetadata(study.metadata, getProject(study.projectSlug).href) : {};
 }
 
 /** Case study: the same sections for every project, filled from content/case-studies. */

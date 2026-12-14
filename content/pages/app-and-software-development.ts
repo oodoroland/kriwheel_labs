@@ -10,11 +10,11 @@ export const appDevelopmentPage = {
   metadata: {
     title: "App & Software Development",
     description:
-      "Whether you’re launching an app, struggling with unreliable software or need experienced developers to help finish a project, we’ll help you move forward.",
+      "Launch a web or mobile app, fix unreliable software, or bring in experienced developers to finish your project. Tell us where you’re stuck.",
   },
   hero: {
     breadcrumb: {
-      trail: [{ label: "What we do", href: routes.whatWeDo }],
+      trail: [{ label: "What we do", href: routes.servicesOverview }],
       current: "App & Software Development",
     },
     headlineLines: ["Get your idea off the", "ground. Get your"],

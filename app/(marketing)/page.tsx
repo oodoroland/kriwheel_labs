@@ -1,4 +1,4 @@
-import { clientExperiences, closingCta, faqIntro, featuredWork, hero, serviceImages, servicesIntro, trustedBy, whyChooseUs } from "@/content/home";
+import { clientExperiences, closingCta, faqIntro, featuredWork, hero, metadata as homeMetadata, serviceImages, servicesIntro, trustedBy, whyChooseUs } from "@/content/home";
 import { clients } from "@/content/clients";
 import { services } from "@/content/services";
 import { getProject } from "@/content/projects";
@@ -12,7 +12,11 @@ import { Faq } from "@/components/sections/faq";
 import { WhyChooseUs } from "@/components/sections/why-choose-us";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
+import { routes } from "@/content/routes";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 import { Eyebrow } from "@/components/ui/text";
+
+export const metadata = pageMetadata(homeMetadata, routes.home);
 
 /**
  * Homepage. Sections in order, from @/components/sections.

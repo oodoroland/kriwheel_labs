@@ -9,13 +9,13 @@ const service = getService("websites-and-online-stores");
 export const websitesPage = {
   service,
   metadata: {
-    title: "Websites & Online Stores",
+    title: "Website & Online Store Development",
     description:
-      "Modern websites and online stores that help you attract more customers, take orders seamlessly and grow your business online.",
+      "Fast, modern websites and online stores that bring in customers, take orders and payments, and grow your sales online. Get a proposal for your project.",
   },
   hero: {
     breadcrumb: {
-      trail: [{ label: "What we do", href: routes.whatWeDo }],
+      trail: [{ label: "What we do", href: routes.servicesOverview }],
       current: "Websites & Online Stores",
     },
     headlineLines: ["Make it easier for", "customers to find you,", "buy from you and"],

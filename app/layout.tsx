@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, Public_Sans } from "next/font/google";
+import { site } from "@/content/site";
+import { sharedOpenGraph } from "@/lib/seo/page-metadata";
+import { siteStructuredData } from "@/lib/seo/structured-data";
+import { JsonLd } from "@/components/seo/json-ld";
 import "./globals.css";
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -13,9 +17,18 @@ const publicSans = Public_Sans({
   subsets: ["latin"],
 });
 
+/**
+ * Site-wide defaults. Pages set their own title, description, canonical URL and social
+ * text with pageMetadata (lib/seo). No canonical here: it would be inherited by any page
+ * that forgot its own, pointing it at the homepage.
+ */
 export const metadata: Metadata = {
-  title: { default: "Kriwheel Labs", template: "%s | Kriwheel Labs" },
-  description: "Software for growing businesses.",
+  metadataBase: new URL(site.url),
+  title: { default: site.name, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  openGraph: { ...sharedOpenGraph, title: site.name, description: site.description },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -24,7 +37,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${hankenGrotesk.variable} ${publicSans.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <JsonLd data={siteStructuredData} />
+        {children}
+      </body>
     </html>
   );
 }

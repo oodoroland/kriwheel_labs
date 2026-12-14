@@ -6,7 +6,7 @@ import type { CaseStudy } from "./types";
 export const deski: CaseStudy = {
   projectSlug: "deski",
   metadata: {
-    title: "Deski case study",
+    title: "Deski Case Study: Online Store & Inventory",
     description:
       "From scattered DMs and manual stock checks to a smooth shopping experience and a simple way to manage orders, products and inventory.",
   },

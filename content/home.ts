@@ -1,6 +1,13 @@
 import { routes } from "./routes";
 import type { ImageAsset } from "./types";
 
+/** Search result and social preview text for the homepage. */
+export const metadata = {
+  title: "Websites, Business Software & App Development",
+  description:
+    "We design and build websites, online stores, custom business software and apps that win you customers and save your team time. Tell us what you need.",
+};
+
 export const hero = {
   eyebrow: "Software for growing businesses",
   headlineLines: ["Win more customers.", "Waste less time."],
@@ -30,7 +37,7 @@ export const trustedBy = { label: ["Trusted by", "growing businesses"] };
 export const servicesIntro = {
   eyebrow: "What we do",
   heading: "How can we help your business grow?",
-  link: { label: "Explore all solutions", href: routes.whatWeDo },
+  // "Explore all solutions" (routes.whatWeDo) returns once the overview page is built; for now it would link to this section.
 };
 
 /** Card images keyed by service slug (placeholder crops from the mockup). */

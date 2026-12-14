@@ -54,6 +54,23 @@
   }
 }
 
+/*
+ * Compact header (motion-header-compact): the bar gets shorter and the logo smaller.
+ * The bottom margin grows by what the height loses, so nothing below the header moves.
+ */
+@keyframes motion-header-compact {
+  to {
+    height: var(--header-compact);
+    margin-bottom: calc(var(--header-full) - var(--header-compact));
+  }
+}
+
+@keyframes motion-header-logo {
+  to {
+    scale: 0.8;
+  }
+}
+
 /* Process path rings (ProcessPath): appear as the drawn line reaches them. */
 @keyframes motion-node-in {
   from {
@@ -212,6 +229,30 @@
         animation: motion-node-in linear both;
         animation-timeline: --motion-path;
         animation-range: cover var(--draw-at) cover calc(var(--draw-at) + 3%);
+      }
+
+      /*
+       * Header compacts over the first 160px of page scroll and expands again on the
+       * way up. --header-full matches the header's h-16 / lg:h-20.
+       */
+      .motion-header-compact {
+        --header-full: 4rem;
+        --header-compact: 3.5rem;
+        animation: motion-header-compact linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 160px;
+
+        @media (width >= 64rem) {
+          --header-full: 5rem;
+          --header-compact: 4rem;
+        }
+      }
+
+      .motion-header-compact .motion-header-logo {
+        transform-origin: left center;
+        animation: motion-header-logo linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 160px;
       }
     }
   }
