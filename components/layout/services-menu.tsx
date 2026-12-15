@@ -60,7 +60,7 @@ export function ServicesMenu() {
           ))}
         </ul>
         <Link
-          href={routes.whatWeDo}
+          href={routes.servicesOverview}
           onClick={close}
           className="mt-2 flex min-h-11 items-center gap-1 rounded-button px-3 text-small font-semibold text-purple hover:underline"
         >

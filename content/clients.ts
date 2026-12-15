@@ -12,3 +12,9 @@ export const clients: Client[] = [
   { name: "TressWell", logo: { src: "/images/clients/tresswell-logo.webp", alt: "TressWell", width: 184, height: 68 } },
   { name: "Haus & Co.", logo: { src: "/images/clients/haus-and-co-logo.webp", alt: "Haus & Co.", width: 256, height: 68 } },
 ];
+
+export function getClient(name: string): Client {
+  const client = clients.find((item) => item.name === name);
+  if (!client) throw new Error(`Unknown client: ${name}`);
+  return client;
+}

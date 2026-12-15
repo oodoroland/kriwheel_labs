@@ -62,8 +62,8 @@ export function TestimonialCarousel({ testimonials, children }: TestimonialCarou
 
       <VerticalRule className={ruleClasses} />
 
-      {/* Content width on xl: only the quote column grows. */}
-      <div className="flex items-center justify-between gap-6 xl:shrink-0">
+      {/* Content width on xl: only the quote column grows. Wraps the controls below the person on the narrowest phones. */}
+      <div className="flex flex-wrap items-center justify-between gap-6 xl:shrink-0 xl:flex-nowrap">
         <div className="grid">
           {testimonials.map((t, i) => (
             <div

@@ -54,17 +54,19 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-5 border-t border-white/10 pt-8 md:mt-16 md:flex-row md:items-center md:justify-between">
           <p className="text-small text-(color:--body-color)">
-            © <CopyrightYear /> {site.name}. All rights reserved.
+            © <CopyrightYear /> {site.legalName}. All rights reserved.
           </p>
-          <ul className="flex flex-wrap gap-x-8 gap-y-3">
-            {footer.legal.map((link) => (
-              <li key={link.label}>
-                <Link href={link.href} className={linkClasses}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {footer.legal.length > 0 && (
+            <ul className="flex flex-wrap gap-x-8 gap-y-3">
+              {footer.legal.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className={linkClasses}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </Container>
     </footer>

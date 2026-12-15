@@ -35,6 +35,11 @@
   mask-image: linear-gradient(to right, transparent, black 18%);
 }
 
+/* Fades an image out towards its right edge, into the surface beside it. */
+@utility mask-fade-right {
+  mask-image: linear-gradient(to left, transparent, black 35%);
+}
+
 /*
  * Fades an image in from its top edge, so it rises out of the dark section above.
  * Fully opaque after --mask-fade-size (default 45% of the element).
@@ -77,4 +82,20 @@
     rgb(6 2 10 / 70%) 30%,
     transparent 68%
   );
+}
+
+/*
+ * Glowing apricot orbit behind the service hero's devices (mockup). An ellipse
+ * outline faded out on its left so it rises from behind the copy side, arcs
+ * over the visual and sweeps under it. Decorative; place absolutely, behind.
+ */
+@utility hero-orbit {
+  border-radius: 50%;
+  border: 3px solid var(--color-apricot);
+  box-shadow:
+    0 0 18px color-mix(in oklab, var(--color-apricot) 70%, transparent),
+    0 0 60px color-mix(in oklab, var(--color-apricot) 35%, transparent),
+    inset 0 0 40px color-mix(in oklab, var(--color-apricot) 30%, transparent);
+  mask-image: linear-gradient(105deg, transparent 12%, black 50%);
+  rotate: -9deg;
 }

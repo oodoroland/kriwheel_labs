@@ -5,6 +5,8 @@ const toneClasses = {
   subtle: "bg-border",
   /** Dark line, for warm or image backgrounds where the border colour disappears. */
   strong: "bg-ink/50",
+  /** Faint light line, for dark and plum surfaces. */
+  inverse: "bg-white/20",
 } as const;
 
 type VerticalRuleProps = { tone?: keyof typeof toneClasses; className?: string };

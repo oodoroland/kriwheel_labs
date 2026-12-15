@@ -10,6 +10,7 @@
  * - Stagger a group with style={{ "--reveal-order": index }}.
  */
 
+
 @keyframes motion-settle {
   from {
     transform: scale(1.04) translateY(8px);
@@ -30,6 +31,54 @@
   }
 }
 
+/* Directional stroke (ShowcaseStroke): line draws, arrowhead arrives, then it rests. */
+@keyframes motion-stroke-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes motion-stroke-head {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes motion-stroke-rest {
+  from {
+    opacity: 1;
+  }
+}
+
+/*
+ * Compact header (motion-header-compact): the bar gets shorter and the logo smaller.
+ * The bottom margin grows by what the height loses, so nothing below the header moves.
+ */
+@keyframes motion-header-compact {
+  to {
+    height: var(--header-compact);
+    margin-bottom: calc(var(--header-full) - var(--header-compact));
+  }
+}
+
+@keyframes motion-header-logo {
+  to {
+    scale: 0.8;
+  }
+}
+
+/* Process path rings (ProcessPath): appear as the drawn line reaches them. */
+@keyframes motion-node-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
 /* Content is rendered twice in a row, so -50% lands on an identical frame. */
 @keyframes motion-marquee {
   to {
@@ -38,6 +87,11 @@
 }
 
 @layer utilities {
+  /* Static (and reduced-motion) state: fully drawn, resting at 70%. */
+  .motion-stroke {
+    opacity: 0.7;
+  }
+
   /*
    * Crossfade between stacked items (carousels). Put every item in the same grid
    * cell and set data-active="true" on the current one. The hidden state applies
@@ -66,6 +120,49 @@
 
     .motion-marquee:hover {
       animation-play-state: paused;
+    }
+
+    /*
+     * Directional stroke, once: draw over --stroke-draw, reveal the arrowhead as
+     * the line completes, then settle to 70%. "armed" holds it hidden until
+     * ShowcaseStroke sees the panel in view.
+     */
+    .motion-stroke {
+      --stroke-delay: 150ms;
+      --stroke-draw: 1050ms;
+    }
+
+    .motion-stroke[data-state="armed"] {
+      opacity: 1;
+    }
+
+    .motion-stroke[data-state] .motion-stroke-line {
+      stroke-dasharray: 1 2;
+    }
+
+    .motion-stroke[data-state="armed"] .motion-stroke-line {
+      stroke-dashoffset: 1;
+    }
+
+    .motion-stroke[data-state="armed"] .motion-stroke-head {
+      opacity: 0;
+    }
+
+    .motion-stroke[data-state="playing"] {
+      animation: motion-stroke-rest var(--motion-reveal) var(--ease-standard)
+        calc(var(--stroke-delay) + var(--stroke-draw) + var(--motion-fast)) both;
+    }
+
+    .motion-stroke[data-state="playing"] .motion-stroke-line {
+      animation: motion-stroke-draw var(--stroke-draw) var(--ease-standard) var(--stroke-delay) both;
+    }
+
+    /* Grows from its tip (top-right corner of the head's box). */
+    .motion-stroke[data-state="playing"] .motion-stroke-head {
+      transform-box: fill-box;
+      transform-origin: 100% 0;
+      animation: motion-stroke-head var(--motion-fast) var(--ease-enter)
+        calc(var(--stroke-delay) + var(--stroke-draw) - 100ms) both;
     }
 
     .motion-swap {
@@ -110,6 +207,52 @@
 
       .motion-reveal-right {
         animation-name: motion-from-right;
+      }
+
+      /*
+       * Path drawn by scrolling through a container (ProcessPath). The container
+       * (.motion-path-scope) names the timeline; strokes set --draw-from/--draw-to
+       * and rings --draw-at, as cover ranges of that container.
+       */
+      .motion-path-scope {
+        view-timeline: --motion-path block;
+      }
+
+      .motion-path-draw {
+        stroke-dasharray: 1 2;
+        animation: motion-stroke-draw linear both;
+        animation-timeline: --motion-path;
+        animation-range: cover var(--draw-from) cover var(--draw-to);
+      }
+
+      .motion-path-node {
+        animation: motion-node-in linear both;
+        animation-timeline: --motion-path;
+        animation-range: cover var(--draw-at) cover calc(var(--draw-at) + 3%);
+      }
+
+      /*
+       * Header compacts over the first 160px of page scroll and expands again on the
+       * way up. --header-full matches the header's h-16 / lg:h-20.
+       */
+      .motion-header-compact {
+        --header-full: 4rem;
+        --header-compact: 3.5rem;
+        animation: motion-header-compact linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 160px;
+
+        @media (width >= 64rem) {
+          --header-full: 5rem;
+          --header-compact: 4rem;
+        }
+      }
+
+      .motion-header-compact .motion-header-logo {
+        transform-origin: left center;
+        animation: motion-header-logo linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 160px;
       }
     }
   }

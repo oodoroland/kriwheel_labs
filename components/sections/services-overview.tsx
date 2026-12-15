@@ -18,7 +18,7 @@ type ServicesOverviewProps = {
 
 export function ServicesOverview({ eyebrow, heading, link, services, images }: ServicesOverviewProps) {
   return (
-    <Section spacing="none" className="pt-10 pb-6 lg:pt-11 lg:pb-8">
+    <Section id="services" spacing="none" className="scroll-mt-16 pt-10 pb-6 lg:scroll-mt-20 lg:pt-11 lg:pb-8">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <Eyebrow>{eyebrow}</Eyebrow>

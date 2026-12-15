@@ -13,12 +13,13 @@ import { navLinkClasses } from "./nav-styles";
  * underneath it with a negative top margin equal to the header height.
  * Desktop nav from lg (1024px); below that, the mobile menu.
  * The proposal action stays visible from md so conversion is always one tap away.
+ * Compacts as the page scrolls (motion-header-compact): shorter bar, smaller logo.
  */
 export function SiteHeader() {
   return (
-    <header className="surface-dark sticky top-0 z-40 bg-midnight/85 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between gap-6 lg:h-20">
-        <Logo />
+    <header className="surface-dark motion-header-compact sticky top-0 z-40 h-16 bg-midnight/85 backdrop-blur-md lg:h-20">
+      <Container className="flex h-full items-center justify-between gap-6">
+        <Logo className="motion-header-logo" />
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-8">

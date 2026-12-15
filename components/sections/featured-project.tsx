@@ -13,7 +13,7 @@ export function FeaturedProject({ eyebrow, linkLabel, project }: FeaturedProject
   return (
     <section className="bg-canvas pb-6 lg:pb-4">
       <Container>
-        <div className="surface-dark relative overflow-hidden rounded-visual bg-gradient-plum lg:-mx-10 lg:min-h-[19.5rem]">
+        <div className="surface-dark relative overflow-clip rounded-visual bg-gradient-plum lg:-mx-10 lg:min-h-[19.5rem]">
           <div className="relative z-10 p-6 md:p-10 lg:max-w-[42%] lg:px-14 lg:py-11">
             <Eyebrow tone="accent">{eyebrow}</Eyebrow>
             <Heading level={2} size="h1" className="mt-3">
