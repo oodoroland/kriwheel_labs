@@ -16,6 +16,7 @@ export const siteStructuredData = {
       "@type": "Organization",
       "@id": organizationId,
       name: site.name,
+      legalName: site.legalName,
       url: site.url,
       logo: `${site.url}/icon.png`,
       description: site.description,

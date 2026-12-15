@@ -7,7 +7,7 @@ import type { LegalDocument } from "./types";
  * proposals, newsletters and performance cookies are left out until those exist.
  *
  * DRAFT, VERIFY with a legal adviser before launch (spec §12: no invented legal commitments):
- * - Legal entity name and registered address (the "controller"), and ICO registration if needed
+ * - Registered address and company number of Kriwheel Ltd (the "controller"), and ICO registration if needed
  * - Jurisdictions: written for UK GDPR and Nigeria's Data Protection Act 2023 (offices in both)
  * - Hosting and email providers: named generically until chosen
  * - Retention periods in "data-retention"
@@ -186,7 +186,7 @@ export const privacyPolicy: LegalDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "If you have a question about this policy or want to use any of your rights, contact us. Kriwheel Labs is responsible for the personal information described here.",
+          text: "If you have a question about this policy or want to use any of your rights, contact us. Kriwheel Labs is a trading name of Kriwheel Ltd, which is responsible for the personal information described here.",
         },
         { kind: "contact", subject: "Privacy request" },
       ],

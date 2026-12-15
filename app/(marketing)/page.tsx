@@ -3,7 +3,7 @@ import { clients } from "@/content/clients";
 import { services } from "@/content/services";
 import { getProject } from "@/content/projects";
 import { homeFaqs } from "@/content/faq";
-import { placeholderTestimonials, testimonials } from "@/content/testimonials";
+import { testimonials } from "@/content/testimonials";
 import { TrustedBy } from "@/components/sections/trusted-by";
 import { ServicesOverview } from "@/components/sections/services-overview";
 import { FeaturedProject } from "@/components/sections/featured-project";
@@ -33,8 +33,7 @@ export default function HomePage() {
         linkLabel={featuredWork.linkLabel}
         project={getProject(featuredWork.projectSlug)}
       />
-      {/* REMOVE placeholderTestimonials before launch: layout preview only. */}
-      <Testimonials {...clientExperiences} testimonials={[...testimonials, ...placeholderTestimonials]} />
+      <Testimonials {...clientExperiences} testimonials={testimonials} />
       <Faq {...faqIntro} faqs={homeFaqs} />
       <WhyChooseUs {...whyChooseUs} />
       <CtaBand {...closingCta} />

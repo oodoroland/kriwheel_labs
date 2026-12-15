@@ -7,7 +7,7 @@ import type { LegalDocument } from "./types";
  * and agreements" until online booking exists.
  *
  * DRAFT, VERIFY with a legal adviser before launch (spec §12: no invented legal commitments):
- * - Legal entity name, registered address and company number
+ * - Registered address, company number and country of registration of Kriwheel Ltd
  * - Governing law and courts (not included yet: England and Wales, Nigeria, or per contract?)
  * - Ownership of deliverables on full payment, and the reusable-components carve-out
  * - Payment wording (deposits, invoice terms) against real proposals
@@ -32,7 +32,7 @@ export const termsAndConditions: LegalDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "These Terms & Conditions (“Terms”) govern your use of the Kriwheel Labs website, our services and your engagement with us. By using our website or working with us, you agree to these Terms.",
+          text: "These Terms & Conditions (“Terms”) govern your use of the Kriwheel Labs website, our services and your engagement with us. Kriwheel Labs is a trading name of Kriwheel Ltd (“we”, “us”). By using our website or working with us, you agree to these Terms.",
         },
         {
           kind: "highlights",
