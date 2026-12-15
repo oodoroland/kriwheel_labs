@@ -1,5 +1,5 @@
 import { routes } from "./routes";
-import type { ImageAsset } from "./types";
+import type { ImageAsset, VideoAsset } from "./types";
 
 /** Industries the Work page filters by. VERIFY: labels from the mockup. */
 export const projectCategories = [
@@ -18,6 +18,8 @@ export type Project = {
   summary: string;
   href: string;
   image: ImageAsset;
+  /** Where the project is featured (homepage), shown in place of the image. */
+  video?: VideoAsset;
 };
 
 export const projects: Project[] = [
@@ -32,6 +34,19 @@ export const projects: Project[] = [
       alt: "Deski online store on a laptop and its orders dashboard on a phone",
       width: 843,
       height: 303,
+    },
+    video: {
+      sources: [
+        // 640px version (2.5 MB, a third of the size) for phones, where the frame is under 400px
+        // wide. MP4 only: at this size it's smaller than the WebM and plays everywhere.
+        { src: "/videos/deski-walkthrough-640.mp4", type: "video/mp4", media: "(max-width: 767px)" },
+        { src: "/videos/deski-walkthrough.webm", type: "video/webm" },
+        { src: "/videos/deski-walkthrough.mp4", type: "video/mp4" },
+      ],
+      poster: "/videos/deski-walkthrough-poster.webp",
+      label: "Walkthrough of the Deski online store: browsing by look, reviews, product pages and ordering on WhatsApp",
+      width: 1280,
+      height: 720,
     },
   },
   // DEMO: Connect and Polaris are the mockup's sample projects, shown until real case studies replace them.

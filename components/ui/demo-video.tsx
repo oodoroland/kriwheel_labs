@@ -4,7 +4,8 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 
-export type VideoSource = { src: string; type: string };
+/** media: a smaller file for small screens, e.g. "(max-width: 767px)"; the browser takes the first match. */
+export type VideoSource = { src: string; type: string; media?: string };
 
 type DemoVideoProps = {
   /** Smallest/most efficient first, e.g. webm then mp4. */
@@ -72,7 +73,7 @@ export function DemoVideo({ sources, poster, label }: DemoVideoProps) {
         className="absolute inset-0 size-full object-cover"
       >
         {sources.map((source) => (
-          <source key={source.src} src={source.src} type={source.type} />
+          <source key={source.src} src={source.src} type={source.type} media={source.media} />
         ))}
       </video>
       <button
