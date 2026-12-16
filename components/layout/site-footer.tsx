@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { Logo } from "./logo";
 import { SocialIcon } from "./social-icons";
 import { CopyrightYear } from "./copyright-year";
+import { CookieSettingsButton } from "@/components/analytics/cookie-settings-button";
 
 const linkClasses = "text-small text-(color:--body-color) transition-colors duration-200 hover:text-white";
 
@@ -56,17 +57,18 @@ export function SiteFooter() {
           <p className="text-small text-(color:--body-color)">
             © <CopyrightYear /> {site.legalName}. All rights reserved.
           </p>
-          {footer.legal.length > 0 && (
-            <ul className="flex flex-wrap gap-x-8 gap-y-3">
-              {footer.legal.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className={linkClasses}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul className="flex flex-wrap gap-x-8 gap-y-3">
+            {footer.legal.map((link) => (
+              <li key={link.label}>
+                <Link href={link.href} className={linkClasses}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <CookieSettingsButton className={`${linkClasses} cursor-pointer`} />
+            </li>
+          </ul>
         </div>
       </Container>
     </footer>

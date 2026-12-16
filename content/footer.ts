@@ -28,10 +28,7 @@ export const footer = {
     { network: "github", label: "GitHub", href: "#" },
     { network: "instagram", label: "Instagram", href: "#" },
   ],
-  /**
-   * No "Cookie preferences": the site sets no cookies (see the privacy policy); add it if
-   * non-essential cookies arrive.
-   */
+  /** The footer adds "Cookie settings" after these (reopens the analytics banner). */
   legal: [
     { label: "Privacy policy", href: routes.privacy },
     { label: "Terms & conditions", href: routes.terms },

@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { sharedOpenGraph } from "@/lib/seo/page-metadata";
 import { siteStructuredData } from "@/lib/seo/structured-data";
 import { JsonLd } from "@/components/seo/json-ld";
+import { ConsentManager } from "@/components/analytics/consent-manager";
 import "./globals.css";
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <JsonLd data={siteStructuredData} />
         {children}
+        <ConsentManager />
       </body>
     </html>
   );

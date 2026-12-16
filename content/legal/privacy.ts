@@ -2,8 +2,9 @@ import type { LegalDocument } from "./types";
 
 /**
  * Privacy policy. Structure and tone from the mockup; the text describes what the site
- * actually does today: no cookies, analytics or trackers; the contact form, email and
- * WhatsApp are the only ways personal data reaches us. The mockup's lines about booking,
+ * actually does today: Google Analytics only with the visitor's consent (cookie banner,
+ * components/analytics); the contact form, email and WhatsApp are the only ways other
+ * personal data reaches us. The mockup's lines about booking,
  * proposals, newsletters and performance cookies are left out until those exist.
  *
  * DRAFT, VERIFY with a legal adviser before launch (spec §12: no invented legal commitments):
@@ -11,6 +12,8 @@ import type { LegalDocument } from "./types";
  * - Jurisdictions: written for UK GDPR and Nigeria's Data Protection Act 2023 (offices in both)
  * - Hosting and email providers: named generically until chosen
  * - Retention periods in "data-retention"
+ * - Analytics: set GA4 data retention to 14 months (Admin > Data collection and modification >
+ *   Data retention) to match "cookies"; add advertising cookies here before running Google Ads
  * Update lastUpdated whenever the text changes.
  */
 export const privacyPolicy: LegalDocument = {
@@ -24,7 +27,7 @@ export const privacyPolicy: LegalDocument = {
     title: "Privacy Policy",
     intro: "How we collect, use and protect your information when you use our website and services.",
   },
-  lastUpdated: "14 December 2026",
+  lastUpdated: "16 December 2026",
   sections: [
     {
       id: "overview",
@@ -64,8 +67,8 @@ export const privacyPolicy: LegalDocument = {
               text: "like most websites, our hosting provider records basic technical information when you visit, such as your IP address, browser type, the page requested and the date and time. We use it only to keep the website running and secure.",
             },
             {
-              lead: "What we don’t collect:",
-              text: "we don’t use analytics, advertising or tracking tools on our website, and we don’t build profiles of visitors.",
+              lead: "Analytics, only if you agree:",
+              text: "if you accept analytics cookies, Google Analytics collects information about how you use our website, such as the pages you visit, how you arrived, your approximate location (country or city), your device and browser, and whether you contacted us. If you reject them, none of this is collected. We don’t use advertising tools or build profiles of individual visitors.",
             },
           ],
         },
@@ -81,12 +84,13 @@ export const privacyPolicy: LegalDocument = {
             { text: "To reply to your enquiry and talk through what you need." },
             { text: "To prepare proposals and deliver the work you ask us to do." },
             { text: "To keep our website running, secure and protected against misuse." },
+            { text: "With your consent, to understand how visitors use our website so we can improve it." },
             { text: "To meet our legal obligations, such as keeping accounting records." },
           ],
         },
         {
           kind: "paragraph",
-          text: "Under UK data protection law and Nigeria’s Data Protection Act, we rely on our legitimate interest in responding to people who contact us, on taking steps you ask for before entering into a contract, on performing a contract with you, and on our legal obligations. We don’t sell your information, and we won’t send you marketing emails unless you ask us to.",
+          text: "Under UK data protection law and Nigeria’s Data Protection Act, we rely on our legitimate interest in responding to people who contact us, on taking steps you ask for before entering into a contract, on performing a contract with you, on our legal obligations and, for analytics, on your consent, which you can withdraw at any time. We don’t sell your information, and we won’t send you marketing emails unless you ask us to.",
         },
       ],
     },
@@ -99,6 +103,7 @@ export const privacyPolicy: LegalDocument = {
           kind: "list",
           items: [
             { lead: "Service providers:", text: "companies that host our website and handle our email, who process information only on our instructions." },
+            { lead: "Google:", text: "if you accept analytics cookies, Google provides Google Analytics and processes that information for us. Google may process it in the United States." },
             { lead: "Professional advisers:", text: "such as accountants or lawyers, where needed." },
             { lead: "Legal reasons:", text: "when the law requires it, or to protect our rights or someone’s safety." },
           ],
@@ -115,7 +120,18 @@ export const privacyPolicy: LegalDocument = {
       blocks: [
         {
           kind: "paragraph",
-          text: "Our website doesn’t use cookies or similar technologies for analytics, advertising or tracking. If we add any non-essential cookies in future, we’ll ask for your consent first and update this policy.",
+          text: "We use one optional type of cookie, for analytics, and only if you accept it in the cookie banner. Nothing is set before you choose, and rejecting is as easy as accepting.",
+        },
+        {
+          kind: "list",
+          items: [
+            { lead: "_ga and _ga_<ID> (Google Analytics):", text: "tell visits apart and count returning visitors. They last up to two years, and the information they collect is kept in Google Analytics for 14 months." },
+            { lead: "Your choice (stored in your browser):", text: "we remember whether you accepted or rejected analytics, so we don’t ask on every page. We ask again after 12 months." },
+          ],
+        },
+        {
+          kind: "paragraph",
+          text: "You can change your choice at any time with “Cookie settings” at the bottom of every page. If you reject analytics after accepting it, we remove the analytics cookies. You can also block or delete cookies in your browser settings.",
         },
       ],
     },

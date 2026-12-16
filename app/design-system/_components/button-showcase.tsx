@@ -18,6 +18,7 @@ export function ButtonShowcase() {
         </div>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
           <Button variant="commercial" size="lg">Let&apos;s talk</Button>
+          <Button variant="functional" size="xs">Accept</Button>
           <Button variant="functional" loading>Submitting</Button>
           <Button variant="functional" disabled>Disabled</Button>
         </div>

@@ -20,7 +20,7 @@ export type ButtonVariant =
   | "tertiary"
   | "destructive";
 
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSize = "xs" | "sm" | "md" | "lg";
 
 const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap font-body font-semibold text-body " +
@@ -41,7 +41,10 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 // sm keeps the 44px minimum touch target (spec §5); use it in dense UI like the header.
+// xs looks 36px tall for compact UI (the cookie banner); its invisible ::after extends the
+// tap area to 44px. Leave 4px around it (gap-2 between buttons is enough).
 const sizeClasses: Record<ButtonSize, string> = {
+  xs: "relative h-9 px-3.5 text-small after:absolute after:-inset-1",
   sm: "h-11 px-4 text-small",
   md: "h-12 px-5",
   lg: "h-14 px-7 text-body-lg",

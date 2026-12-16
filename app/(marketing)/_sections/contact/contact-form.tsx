@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { TrackEvent } from "@/components/analytics/track-event";
 import { ArrowUpRight, ChevronDown, CircleCheck } from "lucide-react";
 import { contactLimits, formValues, type ContactFormState } from "@/lib/contact/contact-message";
 import { sendContactMessage } from "../../contact/actions";
@@ -43,6 +44,7 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
           {copy.sent.heading}
         </Heading>
         <Text size="body-lg">{copy.sent.text}</Text>
+        <TrackEvent name="generate_lead" params={{ method: "contact_form" }} />
       </div>
     );
   }
