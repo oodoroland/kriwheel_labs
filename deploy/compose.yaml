@@ -1,8 +1,11 @@
-# Runs on the server (copy this folder to e.g. /opt/kriwheel; the source code isn't needed).
+# Runs on the server (copy this folder to e.g. /opt/kriwheellabs; the source code isn't needed).
 # The image comes from GitHub's registry, built by .github/workflows/release.yml.
 # nginx on the server terminates HTTPS and proxies to 127.0.0.1:${WEB_PORT}.
 # Release with ./deploy.sh <tag>, which records the tag in .env (IMAGE_TAG=...).
 # Secrets (e.g. the email service key) go in web.env: chmod 600, never committed.
+
+# Fixed project name: container, network and volume are prefixed kriwheellabs-, whatever the folder.
+name: kriwheellabs
 
 services:
   web:
@@ -13,7 +16,7 @@ services:
         required: false
     # Loopback only: reachable through nginx, never directly from the internet.
     ports:
-      - "127.0.0.1:${WEB_PORT:-3100}:3000"
+      - "127.0.0.1:${WEB_PORT:-3110}:3000"
     volumes:
       - next-cache:/app/.next/cache
     # Hardening: nothing in the container can change its own files, gain privileges or
