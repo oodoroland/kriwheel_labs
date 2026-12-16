@@ -31,7 +31,7 @@ export function ClientQuote({ label, quote, client, sector, logo, photo }: Clien
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="(min-width: 1280px) 320px, 30vw"
+                sizes="(min-width: 1200px) 320px, 30vw"
                 className="mask-fade-right object-cover object-top"
               />
             </div>

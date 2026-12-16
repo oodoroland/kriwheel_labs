@@ -7,6 +7,13 @@
  */
 
 @theme {
+  /*
+   * Desktop layouts (xl) start at 1200px, not Tailwind's 1280px: a 1920px laptop at 150%
+   * Windows scaling gives the browser about 1265px once the scrollbar is taken off.
+   * Keep image `sizes` queries that mirror xl layouts in step (min-width: 1200px).
+   */
+  --breakpoint-xl: 75rem;
+
   /* Colour (§2) */
   --color-*: initial;
   --color-white: #ffffff;
