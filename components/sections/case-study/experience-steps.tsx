@@ -29,7 +29,7 @@ export function ExperienceSteps({ eyebrow, heading, intro, steps }: CaseStudyExp
                   src={step.image.src}
                   alt={step.image.alt}
                   fill
-                  sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 1200px) 25vw, (min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>

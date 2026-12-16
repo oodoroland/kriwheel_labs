@@ -50,7 +50,7 @@ export function ProjectCard({ name, tag, heading, text, features, image, href, l
     <article className="surface-light grid overflow-clip rounded-visual border border-border bg-surface shadow-subtle xl:grid-cols-2">
       {/* Side by side from xl only: narrower columns crop the devices out of the picture. */}
       <div className={cn("relative aspect-video md:aspect-2/1 xl:aspect-auto xl:min-h-80", imageSide === "right" && "xl:order-last")}>
-        <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1280px) 50vw, 100vw" className="object-cover" />
+        <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1200px) 50vw, 100vw" className="object-cover" />
       </div>
 
       <div className="p-6 md:p-10 xl:self-center xl:px-12">

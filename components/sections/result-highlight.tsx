@@ -28,7 +28,7 @@ export function ResultHighlight({ eyebrow, heading, points, image, stat }: Resul
             alt={image.alt}
             width={image.width}
             height={image.height}
-            sizes="(min-width: 1280px) 650px, 100vw"
+            sizes="(min-width: 1200px) 650px, 100vw"
             className="aspect-4/3 h-auto w-full rounded-visual object-cover object-left shadow-subtle md:aspect-auto"
           />
           {stat && (

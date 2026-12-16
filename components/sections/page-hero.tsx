@@ -51,7 +51,7 @@ type PageHeroProps = {
  * Dark hero with copy left and a devices visual right (homepage and service
  * pages). Sits under the translucent header (negative top margin = header
  * height). Copy is visible immediately; the visual sits in the right column
- * from xl (1280px), below the copy on tablet and small laptops, and is hidden
+ * from xl (1200px), below the copy on tablet and small laptops, and is hidden
  * on phones.
  */
 export function PageHero({
@@ -95,7 +95,7 @@ export function PageHero({
             preload
             quality={90}
             // 1px below xl: hidden there, but the preload still fires.
-            sizes="(min-width: 1280px) 58vw, 1px"
+            sizes="(min-width: 1200px) 58vw, 1px"
             className="mask-fade-left object-cover object-left"
           />
         </div>
@@ -191,7 +191,7 @@ export function PageHero({
               sizes={
                 isService
                   ? "(min-width: 768px) 672px, 1px"
-                  : "(min-width: 1280px) 54vw, (min-width: 768px) 672px, 1px"
+                  : "(min-width: 1200px) 54vw, (min-width: 768px) 672px, 1px"
               }
               className="relative h-auto w-full drop-shadow-device"
             />
